@@ -8,30 +8,29 @@ export default function AboutPage() {
   return (
     <main className="overflow-x-hidden w-full max-w-full">
       {/* Hero */}
-      <section className="relative min-h-[40vh] flex items-center border-b border-[#2A2A2A]">
+      <section className="relative min-h-[40vh] flex items-center border-b border-[#D6DAE0]">
         <div className="absolute inset-0 grid-pattern opacity-10" />
         <div className="max-w-[1400px] mx-auto px-6 pt-32 pb-16 w-full relative z-10">
           <div className="section-label mb-4">ABOUT AEGIS</div>
           <h1 className="text-[clamp(2rem,5vw,4rem)] font-black leading-[0.9] tracking-[-0.04em] mb-4">
-            MANUFACTURING
-            <span className="text-[#E61919]"> EXCELLENCE</span>
+            Industrial Safety Company for Warehouse Protection
           </h1>
-          <p className="font-mono text-sm text-[#9A9A9A] max-w-[600px]">
+          <p className="font-mono text-sm text-[#4A515B] max-w-[600px]">
             15+ YEARS OF INDUSTRIAL SAFETY MANUFACTURING. 50,000 SQM FACILITY. SERVING 200+ GLOBAL CLIENTS.
           </p>
         </div>
       </section>
 
       {/* Stats */}
-      <section className="border-b border-[#2A2A2A] bg-[#121212]">
+      <section className="border-b border-[#D6DAE0] bg-[#E9ECEF]">
         <div className="max-w-[1400px] mx-auto px-6 py-12">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat) => (
               <div key={stat.label} className="text-center">
-                <div className="text-[clamp(2rem,4vw,3rem)] font-black text-white leading-none mb-2">
+                <div className="text-[clamp(2rem,4vw,3rem)] font-black text-[#1C1F24] leading-none mb-2">
                   {stat.value}{stat.suffix}
                 </div>
-                <div className="font-mono text-[9px] tracking-[0.2em] text-[#9A9A9A]">{stat.label.toUpperCase()}</div>
+                <div className="font-mono text-[9px] tracking-[0.2em] text-[#4A515B]">{stat.label.toUpperCase()}</div>
               </div>
             ))}
           </div>
@@ -46,9 +45,9 @@ export default function AboutPage() {
               <div className="section-label mb-4">FACTORY TOUR</div>
               <h2 className="text-[clamp(1.5rem,3vw,2.5rem)] font-black leading-[0.95] tracking-[-0.03em] mb-6">
                 STATE-OF-THE-ART
-                <span className="text-[#E61919]"> MANUFACTURING</span>
+                <span className="text-[#B45309]"> MANUFACTURING</span>
               </h2>
-              <div className="space-y-4 font-mono text-xs text-[#9A9A9A] leading-relaxed">
+              <div className="space-y-4 font-mono text-xs text-[#4A515B] leading-relaxed">
                 <p>OUR 50,000 SQM FACILITY IN HANGZHOU BAY INDUSTRIAL ZONE HOUSES COMPLETE IN-HOUSE PRODUCTION CAPABILITIES — FROM RAW STEEL TO FINISHED PRODUCT.</p>
                 <div className="grid grid-cols-2 gap-2 mt-6">
                   {[
@@ -61,19 +60,19 @@ export default function AboutPage() {
                     "3D COORDINATE MEASURING",
                     "IMPACT TESTING LAB",
                   ].map((item) => (
-                    <div key={item} className="flex items-center gap-2 bg-[#121212] p-3">
-                      <span className="text-[#E61919] font-mono text-[10px]">&gt;</span>
+                    <div key={item} className="flex items-center gap-2 bg-[#E9ECEF] p-3">
+                      <span className="text-[#B45309] font-mono text-[10px]">&gt;</span>
                       <span className="font-mono text-[10px] tracking-[0.1em]">{item}</span>
                     </div>
                   ))}
                 </div>
               </div>
             </div>
-            <div className="border border-[#2A2A2A] overflow-hidden">
+            <div className="border border-[#D6DAE0] overflow-hidden">
               <img
-                src="https://picsum.photos/seed/steel-factory/800/600"
+                src="/images/warehouse-protection/warehouse-safety-guardrail.webp"
                 alt="Manufacturing Facility"
-                className="w-full h-[400px] object-cover opacity-70 mix-blend-luminosity"
+                className="w-full h-[400px] object-cover opacity-100"
               />
             </div>
           </div>
@@ -81,19 +80,19 @@ export default function AboutPage() {
       </section>
 
       {/* Certifications */}
-      <section id="specs" className="py-24 bg-[#121212] border-y border-[#2A2A2A]">
+      <section id="specs" className="py-24 bg-[#E9ECEF] border-y border-[#D6DAE0]">
         <div className="max-w-[1400px] mx-auto px-6">
           <div className="section-label mb-8">CERTIFICATIONS & COMPLIANCE</div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {certifications.map((cert) => (
               <div key={cert.name} className="card-industrial text-center py-8">
-                <div className="w-16 h-16 border-2 border-[#E61919] flex items-center justify-center mx-auto mb-4">
-                  <span className="font-mono text-[#E61919] text-xl font-bold">
+                <div className="w-16 h-16 border-2 border-[#F5A800] flex items-center justify-center mx-auto mb-4">
+                  <span className="font-mono text-[#B45309] text-xl font-bold">
                     {cert.name.split(" ")[0].charAt(0)}
                   </span>
                 </div>
                 <h3 className="font-black text-sm mb-1">{cert.name}</h3>
-                <p className="font-mono text-[9px] text-[#555] tracking-[0.1em]">{cert.description}</p>
+                <p className="font-mono text-[9px] text-[#6E7681] tracking-[0.1em]">{cert.description}</p>
               </div>
             ))}
           </div>
@@ -104,10 +103,10 @@ export default function AboutPage() {
       <section id="industries" className="py-24">
         <div className="max-w-[1400px] mx-auto px-6">
           <div className="section-label mb-8">INDUSTRIES SERVED</div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-[1px] bg-[#2A2A2A]">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-[1px] bg-[#D6DAE0]">
             {["AMAZON FBA CENTERS", "COLD STORAGE", "AUTOMOTIVE DC", "3PL HUBS", "BIG-BOX RETAIL", "PHARMA WAREHOUSES", "FOOD & BEVERAGE", "E-COMMERCE"].map((ind) => (
-              <div key={ind} className="bg-[#0A0A0A] p-8 flex items-center justify-center text-center hover:bg-[#161616] transition-colors cursor-default group">
-                <span className="font-mono text-[11px] tracking-[0.15em] text-[#9A9A9A] group-hover:text-[#E61919] transition-colors">{ind}</span>
+              <div key={ind} className="bg-[#F4F5F7] p-8 flex items-center justify-center text-center hover:bg-white transition-colors cursor-default group">
+                <span className="font-mono text-[11px] tracking-[0.15em] text-[#4A515B] group-hover:text-[#B45309] transition-colors">{ind}</span>
               </div>
             ))}
           </div>
@@ -115,7 +114,7 @@ export default function AboutPage() {
       </section>
 
       {/* Internal Links — Products by Application */}
-      <section className="py-24 bg-[#121212] border-t border-[#2A2A2A]">
+      <section className="py-24 bg-[#E9ECEF] border-t border-[#D6DAE0]">
         <div className="max-w-[1400px] mx-auto px-6">
           <div className="section-label mb-8">EXPLORE OUR PROTECTION SOLUTIONS</div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -125,9 +124,9 @@ export default function AboutPage() {
               { title: "Safety Bollards", desc: "Flexible HDPE & fixed steel bollards. UV-stabilized for 15+ year outdoor life. -40°C cold storage rated.", href: "/products", anchor: "Safety Bollard" },
             ].map((link) => (
               <Link key={link.title} href={link.href} className="card-industrial group">
-                <h3 className="font-black text-sm mb-2 group-hover:text-[#E61919] transition-colors">{link.title}</h3>
-                <p className="font-mono text-[10px] text-[#9A9A9A] leading-relaxed mb-3">{link.desc}</p>
-                <span className="font-mono text-[9px] tracking-[0.15em] text-[#E61919] group-hover:translate-x-1 transition-transform inline-block">
+                <h3 className="font-black text-sm mb-2 group-hover:text-[#B45309] transition-colors">{link.title}</h3>
+                <p className="font-mono text-[10px] text-[#4A515B] leading-relaxed mb-3">{link.desc}</p>
+                <span className="font-mono text-[9px] tracking-[0.15em] text-[#B45309] group-hover:translate-x-1 transition-transform inline-block">
                   VIEW {link.anchor.toUpperCase()} &rarr;
                 </span>
               </Link>
@@ -141,7 +140,7 @@ export default function AboutPage() {
         <div className="max-w-[900px] mx-auto px-6">
           <div className="section-label mb-4">FREQUENTLY ASKED QUESTIONS</div>
           <h2 className="text-[clamp(1.5rem,3vw,2.5rem)] font-black leading-[0.95] tracking-[-0.03em] mb-12">
-            WAREHOUSE SAFETY <span className="text-[#E61919]">FAQ</span>
+            WAREHOUSE SAFETY <span className="text-[#B45309]">FAQ</span>
           </h2>
           <div className="space-y-4">
             {[
@@ -152,11 +151,11 @@ export default function AboutPage() {
               { q: "Can you match our facility's existing safety yellow or corporate color scheme?", a: "Yes. We offer RAL color matching for all steel products (powder coat) and HDPE products (color compounding). Simply provide your RAL code or a physical color sample. Custom colors add approximately 3-5 days to standard lead times and are available at no additional cost for orders over 100 units." },
             ].map((faq, i) => (
               <details key={i} className="card-industrial group cursor-pointer">
-                <summary className="font-black text-sm tracking-[-0.02em] py-2 list-none flex justify-between items-center group-hover:text-[#E61919] transition-colors">
+                <summary className="font-black text-sm tracking-[-0.02em] py-2 list-none flex justify-between items-center group-hover:text-[#B45309] transition-colors">
                   {faq.q}
-                  <span className="font-mono text-[#E61919] text-lg ml-4 shrink-0">+</span>
+                  <span className="font-mono text-[#B45309] text-lg ml-4 shrink-0">+</span>
                 </summary>
-                <p className="font-mono text-[10px] text-[#9A9A9A] leading-relaxed mt-3 pt-3 border-t border-[#2A2A2A]">{faq.a}</p>
+                <p className="font-mono text-[10px] text-[#4A515B] leading-relaxed mt-3 pt-3 border-t border-[#D6DAE0]">{faq.a}</p>
               </details>
             ))}
           </div>

@@ -41,7 +41,7 @@ const orgSchema = buildOrganizationSchema({
   description:
     "Manufacturer of OSHA-compliant steel rack protectors, HDPE safety bollards, and modular warehouse barrier systems for overseas fulfillment centers and logistics hubs worldwide.",
   telephone: "+86-571-8888-0000",
-  email: "inquiry@aegis-industrial.com",
+  email: "sales@100guards.com",
   address: {
     streetAddress: "No. 88, Jingang Road, Hangzhou Bay Industrial Zone",
     addressLocality: "Hangzhou",
@@ -100,7 +100,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: renderJSONLD(generalFAQSchema) }}
         />
       </head>
-      <body className="bg-[#0A0A0A] text-[#EAEAEA] antialiased">
+      <body className="bg-[#F4F5F7] text-[#1C1F24] antialiased">
         <GoogleAnalytics />
         <Navbar />
         {children}
