@@ -6,9 +6,28 @@ export interface Product {
   specs: string[];
   applications: string[];
   image: string;
+  gallery: string[];
   category: string;
   features: { label: string; value: string }[];
 }
+
+export const rackProtectorFaqs = [
+  {
+    question: "What are rack protectors used for?",
+    answer:
+      "Rack protectors and rack guards help shield pallet-rack uprights, columns, corners, and exposed rack ends from routine forklift and pallet contact. Confirm the product fit and performance with the supplier before specification.",
+  },
+  {
+    question: "What is the difference between a column protector and an end-of-rack protector?",
+    answer:
+      "A column protector is generally selected for an individual rack upright or column, while an end-of-rack protector is intended for the exposed end frame or aisle entry. The correct choice depends on the rack geometry and traffic path.",
+  },
+  {
+    question: "Are these warehouse rack protectors certified?",
+    answer:
+      "Certification, material, dimensions, mounting method, and impact performance are supplier confirmation items for this image-led product batch. Request current technical documents and verify compatibility before ordering.",
+  },
+];
 
 export const products: Product[] = [
   // ==========================================
@@ -36,7 +55,8 @@ export const products: Product[] = [
       "3PL Cross-Dock Logistics Hubs",
       "Big-Box Retail Distribution Centers",
     ],
-    image: "https://picsum.photos/seed/steel-rack-guard/800/600",
+    image: "/images/warehouse-protection/steel-rack-column-guard.webp",
+    gallery: ["/images/warehouse-protection/steel-rack-column-guard.webp", "/images/warehouse-protection/rack-protection-post.webp"],
     category: "Rack Protector",
     features: [
       { label: "Impact Rating", value: "15,000 lbs" },
@@ -68,7 +88,8 @@ export const products: Product[] = [
       "Cantilever Rack Leg Guards",
       "Narrow Aisle & VNA Warehouse Configurations",
     ],
-    image: "https://picsum.photos/seed/hdpe-rack-guard/800/600",
+    image: "/images/warehouse-protection/hdpe-rack-end-guard.webp",
+    gallery: ["/images/warehouse-protection/hdpe-rack-end-guard.webp", "/images/warehouse-protection/warehouse-collision-protection-post.webp"],
     category: "Rack Protector",
     features: [
       { label: "Shape Recovery", value: ">95%" },
@@ -104,7 +125,8 @@ export const products: Product[] = [
       "Pedestrian Walkway Demarcation",
       "Machine & Hazardous Area Guarding",
     ],
-    image: "https://picsum.photos/seed/modular-barrier-system/800/600",
+    image: "/images/warehouse-protection/modular-steel-warehouse-barrier.webp",
+    gallery: ["/images/warehouse-protection/modular-steel-warehouse-barrier.webp", "/images/warehouse-protection/industrial-crash-barrier.webp"],
     category: "Warehouse Barrier",
     features: [
       { label: "Impact Energy", value: "20,000 Joules" },
@@ -136,7 +158,8 @@ export const products: Product[] = [
       "Manufacturing Plant Receiving Docks",
       "Fleet Maintenance & Service Facilities",
     ],
-    image: "https://picsum.photos/seed/dock-barrier-system/800/600",
+    image: "/images/warehouse-protection/loading-dock-barrier.webp",
+    gallery: ["/images/warehouse-protection/loading-dock-barrier.webp", "/images/warehouse-protection/warehouse-safety-guardrail.webp"],
     category: "Warehouse Barrier",
     features: [
       { label: "Rubber Hardness", value: "60 Shore A" },
@@ -173,7 +196,8 @@ export const products: Product[] = [
       "Cold Chain & Freezer Facility Traffic Control",
       "Manufacturing Plant Floor Demarcation",
     ],
-    image: "https://picsum.photos/seed/hdpe-flex-bollard/800/600",
+    image: "/images/warehouse-protection/flexible-warehouse-bollard.webp",
+    gallery: ["/images/warehouse-protection/flexible-warehouse-bollard.webp", "/images/warehouse-protection/forklift-impact-bollard.webp"],
     category: "Safety Bollard",
     features: [
       { label: "Shape Recovery", value: ">95%" },
@@ -206,13 +230,168 @@ export const products: Product[] = [
       "Overhead Door & Dock Leveler Protection",
       "Outdoor Perimeter & Gate Post Bollards",
     ],
-    image: "https://picsum.photos/seed/steel-bollard/800/600",
+    image: "/images/warehouse-protection/steel-safety-bollard.webp",
+    gallery: ["/images/warehouse-protection/steel-safety-bollard.webp", "/images/warehouse-protection/warehouse-isolation-barrier.webp"],
     category: "Safety Bollard",
     features: [
       { label: "Pipe OD", value: "114mm / 168mm" },
       { label: "Wall Thickness", value: "Up to 11mm" },
       { label: "Core Fill", value: "Reinforced Concrete" },
       { label: "Embedment", value: "Up to 500mm" },
+    ],
+  },
+
+  {
+    id: "heavy-duty-rack-column-protector",
+    name: "Heavy-Duty Rack Column Protector",
+    tagline: "Warehouse Pallet Rack Upright Impact Protection",
+    description: "A heavy-duty rack protector for warehouse pallet rack uprights and columns, suited to facilities reviewing rack guards for forklift traffic. Confirm material, dimensions, mounting method, impact rating, and certification with the supplier before specification.",
+    specs: ["Material: Supplier confirmation pending", "Fit: Supplier confirmation pending", "Mounting: Supplier confirmation pending", "Certification: Supplier confirmation pending"],
+    applications: ["Pallet Rack Uprights", "Warehouse Aisle Entries", "Forklift Traffic Zones"],
+    image: "/images/warehouse-protection/heavy-duty-rack-column-protector.webp",
+    gallery: ["/images/warehouse-protection/heavy-duty-rack-column-protector.webp"],
+    category: "Rack Protector",
+    features: [
+      { label: "Material", value: "Supplier confirmation pending" },
+      { label: "Dimensions", value: "Supplier confirmation pending" },
+      { label: "Mounting", value: "Supplier confirmation pending" },
+      { label: "Certification", value: "Supplier confirmation pending" },
+    ],
+  },
+  {
+    id: "pvc-rack-column-protector",
+    name: "PVC Rack Column Protector",
+    tagline: "Flexible Warehouse Rack Upright Protection",
+    description: "A flexible column protector intended for warehouse pallet rack uprights and rack guards in high-traffic aisles. Confirm PVC formulation, size range, mounting method, impact performance, and certification with the supplier.",
+    specs: ["Material: Supplier confirmation pending", "Fit: Supplier confirmation pending", "Mounting: Supplier confirmation pending", "Certification: Supplier confirmation pending"],
+    applications: ["Pallet Rack Columns", "Distribution Centers", "High-Traffic Aisles"],
+    image: "/images/warehouse-protection/pvc-rack-column-protector.webp",
+    gallery: ["/images/warehouse-protection/pvc-rack-column-protector.webp"],
+    category: "Rack Protector",
+    features: [
+      { label: "Material", value: "Supplier confirmation pending" },
+      { label: "Dimensions", value: "Supplier confirmation pending" },
+      { label: "Mounting", value: "Supplier confirmation pending" },
+      { label: "Certification", value: "Supplier confirmation pending" },
+    ],
+  },
+  {
+    id: "steel-rack-corner-guard",
+    name: "Steel Rack Corner Guard",
+    tagline: "Warehouse Rack Corner and Upright Impact Guard",
+    description: "A steel rack guard for warehouse rack uprights and exposed rack corners. Confirm steel grade, thickness, dimensions, anchoring, and certification with the supplier.",
+    specs: ["Material: Supplier confirmation pending", "Fit: Supplier confirmation pending", "Mounting: Supplier confirmation pending", "Certification: Supplier confirmation pending"],
+    applications: ["Rack Corners", "Pallet Rack Uprights", "Forklift Impact Zones"],
+    image: "/images/warehouse-protection/steel-rack-corner-guard.webp",
+    gallery: ["/images/warehouse-protection/steel-rack-corner-guard.webp"],
+    category: "Rack Protector",
+    features: [
+      { label: "Material", value: "Supplier confirmation pending" },
+      { label: "Dimensions", value: "Supplier confirmation pending" },
+      { label: "Mounting", value: "Supplier confirmation pending" },
+      { label: "Certification", value: "Supplier confirmation pending" },
+    ],
+  },
+  {
+    id: "pvc-rack-end-guard",
+    name: "PVC Rack End Guard",
+    tagline: "Flexible Protection for Warehouse Rack Ends",
+    description: "A flexible end-of-rack protector for warehouse aisles and exposed pallet-rack end frames. Confirm material, dimensions, mounting method, impact performance, and certification with the supplier.",
+    specs: ["Material: Supplier confirmation pending", "Fit: Supplier confirmation pending", "Mounting: Supplier confirmation pending", "Certification: Supplier confirmation pending"],
+    applications: ["Rack End Frames", "Aisle Entrances", "Warehouse Traffic Routes"],
+    image: "/images/warehouse-protection/pvc-rack-end-guard.webp",
+    gallery: ["/images/warehouse-protection/pvc-rack-end-guard.webp"],
+    category: "Rack Protector",
+    features: [
+      { label: "Material", value: "Supplier confirmation pending" },
+      { label: "Dimensions", value: "Supplier confirmation pending" },
+      { label: "Mounting", value: "Supplier confirmation pending" },
+      { label: "Certification", value: "Supplier confirmation pending" },
+    ],
+  },
+  {
+    id: "yellow-rack-column-protector",
+    name: "Yellow Rack Column Protector",
+    tagline: "High-Visibility Warehouse Rack Upright Protection",
+    description: "A high-visibility protector for warehouse pallet rack columns. Confirm material, dimensions, mounting method, impact performance, and certification with the supplier.",
+    specs: ["Material: Supplier confirmation pending", "Fit: Supplier confirmation pending", "Mounting: Supplier confirmation pending", "Certification: Supplier confirmation pending"],
+    applications: ["Pallet Rack Uprights", "Forklift Aisles", "Warehouse Storage Zones"],
+    image: "/images/warehouse-protection/yellow-rack-column-protector.webp",
+    gallery: ["/images/warehouse-protection/yellow-rack-column-protector.webp"],
+    category: "Rack Protector",
+    features: [
+      { label: "Material", value: "Supplier confirmation pending" },
+      { label: "Dimensions", value: "Supplier confirmation pending" },
+      { label: "Mounting", value: "Supplier confirmation pending" },
+      { label: "Certification", value: "Supplier confirmation pending" },
+    ],
+  },
+  {
+    id: "steel-angle-rack-guard",
+    name: "Steel Angle Rack Guard",
+    tagline: "L-Profile Protection for Warehouse Rack Uprights",
+    description: "An L-profile rack guard for exposed warehouse rack uprights and corners. Confirm steel grade, thickness, dimensions, anchoring, and certification with the supplier.",
+    specs: ["Material: Supplier confirmation pending", "Fit: Supplier confirmation pending", "Mounting: Supplier confirmation pending", "Certification: Supplier confirmation pending"],
+    applications: ["Rack Corners", "Rack Upright Bases", "Forklift Impact Zones"],
+    image: "/images/warehouse-protection/steel-angle-rack-guard.webp",
+    gallery: ["/images/warehouse-protection/steel-angle-rack-guard.webp"],
+    category: "Rack Protector",
+    features: [
+      { label: "Material", value: "Supplier confirmation pending" },
+      { label: "Dimensions", value: "Supplier confirmation pending" },
+      { label: "Mounting", value: "Supplier confirmation pending" },
+      { label: "Certification", value: "Supplier confirmation pending" },
+    ],
+  },
+  {
+    id: "warehouse-rack-upright-guard",
+    name: "Warehouse Rack Upright Guard",
+    tagline: "Warehouse-Aisle Protection for Rack Uprights",
+    description: "A warehouse rack upright guard shown in a pallet storage environment. Confirm material, dimensions, mounting method, impact performance, and certification with the supplier.",
+    specs: ["Material: Supplier confirmation pending", "Fit: Supplier confirmation pending", "Mounting: Supplier confirmation pending", "Certification: Supplier confirmation pending"],
+    applications: ["Warehouse Rack Uprights", "Distribution Centers", "Forklift Traffic Areas"],
+    image: "/images/warehouse-protection/warehouse-rack-upright-guard.webp",
+    gallery: ["/images/warehouse-protection/warehouse-rack-upright-guard.webp"],
+    category: "Rack Protector",
+    features: [
+      { label: "Material", value: "Supplier confirmation pending" },
+      { label: "Dimensions", value: "Supplier confirmation pending" },
+      { label: "Mounting", value: "Supplier confirmation pending" },
+      { label: "Certification", value: "Supplier confirmation pending" },
+    ],
+  },
+  {
+    id: "yellow-pvc-rack-protector",
+    name: "Yellow PVC Rack Protector",
+    tagline: "High-Visibility Protection for Warehouse Rack Columns",
+    description: "A high-visibility rack protector for warehouse pallet rack columns and exposed uprights. Confirm material, dimensions, mounting method, impact performance, and certification with the supplier.",
+    specs: ["Material: Supplier confirmation pending", "Fit: Supplier confirmation pending", "Mounting: Supplier confirmation pending", "Certification: Supplier confirmation pending"],
+    applications: ["Pallet Rack Columns", "Warehouse Aisles", "Forklift Impact Zones"],
+    image: "/images/warehouse-protection/yellow-pvc-rack-protector.webp",
+    gallery: ["/images/warehouse-protection/yellow-pvc-rack-protector.webp"],
+    category: "Rack Protector",
+    features: [
+      { label: "Material", value: "Supplier confirmation pending" },
+      { label: "Dimensions", value: "Supplier confirmation pending" },
+      { label: "Mounting", value: "Supplier confirmation pending" },
+      { label: "Certification", value: "Supplier confirmation pending" },
+    ],
+  },
+  {
+    id: "flexible-rack-column-guard",
+    name: "Flexible Rack Column Guard",
+    tagline: "Flexible Impact Protection for Warehouse Pallet Racks",
+    description: "A flexible column guard for warehouse pallet rack uprights. Confirm material, dimensions, mounting method, impact performance, and certification with the supplier.",
+    specs: ["Material: Supplier confirmation pending", "Fit: Supplier confirmation pending", "Mounting: Supplier confirmation pending", "Certification: Supplier confirmation pending"],
+    applications: ["Rack Uprights", "High-Traffic Aisles", "Warehouse Distribution Centers"],
+    image: "/images/warehouse-protection/flexible-rack-column-guard.webp",
+    gallery: ["/images/warehouse-protection/flexible-rack-column-guard.webp"],
+    category: "Rack Protector",
+    features: [
+      { label: "Material", value: "Supplier confirmation pending" },
+      { label: "Dimensions", value: "Supplier confirmation pending" },
+      { label: "Mounting", value: "Supplier confirmation pending" },
+      { label: "Certification", value: "Supplier confirmation pending" },
     ],
   },
 ];
@@ -225,7 +404,7 @@ export const productCategories = [
       "Heavy-duty steel and HDPE guards for pallet rack uprights, columns, and rack end protection. OSHA & ANSI compliant. Bolt-on installation for all major rack brands.",
     count: 2,
     icon: "RP",
-    heroImage: "https://picsum.photos/seed/rack-protector-cat/800/400",
+    heroImage: "/images/warehouse-protection/rack-protection-post.webp",
     keySpecs: ["15,000 lbs Impact", "Q345 Steel / PE100 HDPE", "OSHA 1910.176", "Bolt-On Install"],
   },
   {
@@ -235,7 +414,7 @@ export const productCategories = [
       "Modular steel barrier systems, dock bumpers, and perimeter guarding for warehouse traffic management. PAS 13 certified. Configurable single/double/triple rail heights.",
     count: 2,
     icon: "WB",
-    heroImage: "https://picsum.photos/seed/warehouse-barrier-cat/800/400",
+    heroImage: "/images/warehouse-protection/warehouse-safety-guardrail.webp",
     keySpecs: ["20,000 J Impact", "1-3 Rail Config", "PAS 13 Certified", "Modular Design"],
   },
   {
@@ -245,7 +424,7 @@ export const productCategories = [
       "Flexible HDPE and fixed steel bollards for asset protection, traffic separation, and perimeter security. UV-stabilized for 15+ year outdoor service life.",
     count: 2,
     icon: "SB",
-    heroImage: "https://picsum.photos/seed/safety-bollard-cat/800/400",
+    heroImage: "/images/warehouse-protection/forklift-impact-bollard.webp",
     keySpecs: ["95%+ Recovery", "PE100 / Schedule 80", "UV 15+ Years", "Surface & Embedded"],
   },
 ];
@@ -256,7 +435,7 @@ export const productCategories = [
 export const customerSegments = [
   {
     id: "overseas-warehouse",
-    name: "海外仓 / Overseas Fulfillment Centers",
+    name: "Overseas Fulfillment Centers",
     tagline: "Amazon FBA, 3PL & Cross-Border E-Commerce Warehouses",
     description:
       "Overseas fulfillment centers — especially Amazon FBA Prep Centers, third-party logistics (3PL) warehouses, and cross-border e-commerce hubs in North America, Europe, and the Middle East — operate 24/7 with intense forklift traffic. A single rack collapse from a forklift strike can shut down operations, destroy inventory, and cause serious personnel injury. Our rack protectors and safety bollards are purpose-built for these high-velocity, high-volume environments.",
@@ -273,11 +452,11 @@ export const customerSegments = [
       { value: "$38K", label: "average OSHA fine per rack-safety violation" },
       { value: "72hrs", label: "typical downtime after a rack collapse incident" },
     ],
-    image: "https://picsum.photos/seed/overseas-warehouse/800/500",
+    image: "/images/warehouse-protection/warehouse-safety-guardrail.webp",
   },
   {
     id: "logistics-center",
-    name: "物流中心 / Logistics & Distribution Centers",
+    name: "Logistics & Distribution Centers",
     tagline: "Cross-Dock, Cold Chain & High-Throughput Distribution Hubs",
     description:
       "Modern logistics centers — from cross-dock transfer stations to temperature-controlled cold chain facilities and last-mile delivery hubs — face unique safety challenges. High trailer turnover at loading docks causes repeated bumper impacts. Pedestrian-forklift interaction zones require clear physical separation. Cold storage environments demand products rated for sub-zero temperatures without embrittlement. Our warehouse barriers and dock safety systems are engineered specifically for logistics-intensive operations.",
@@ -294,6 +473,6 @@ export const customerSegments = [
       { value: "$150K+", label: "average cost per forklift-pedestrian incident" },
       { value: "PAS 13", label: "standard now required by major insurers for coverage" },
     ],
-    image: "https://picsum.photos/seed/logistics-center/800/500",
+    image: "/images/warehouse-protection/loading-dock-barrier.webp",
   },
 ];

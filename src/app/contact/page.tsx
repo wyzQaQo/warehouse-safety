@@ -26,17 +26,17 @@ export default function ContactPage() {
       <main className="overflow-x-hidden w-full max-w-full">
         <section className="min-h-[80vh] flex items-center justify-center">
           <div className="text-center max-w-[500px] mx-auto px-6">
-            <div className="w-20 h-20 border-4 border-[#4AF626] flex items-center justify-center mx-auto mb-8">
-              <span className="font-mono text-[#4AF626] text-3xl font-bold">&#10003;</span>
+            <div className="w-20 h-20 border-4 border-[#22A45D] flex items-center justify-center mx-auto mb-8">
+              <span className="font-mono text-[#15803D] text-3xl font-bold">&#10003;</span>
             </div>
             <div className="section-label mb-4">TRANSMISSION RECEIVED</div>
             <h2 className="text-[clamp(1.5rem,3vw,2.5rem)] font-black leading-[0.95] tracking-[-0.03em] mb-4">
-              INQUIRY <span className="text-[#4AF626]">SUBMITTED</span>
+              INQUIRY <span className="text-[#15803D]">SUBMITTED</span>
             </h2>
-            <p className="font-mono text-sm text-[#9A9A9A] mb-8">
+            <p className="font-mono text-sm text-[#4A515B] mb-8">
               OUR ENGINEERING TEAM WILL REVIEW YOUR REQUIREMENTS AND RESPOND WITHIN 24 HOURS. FOR URGENT INQUIRIES, CALL {companyInfo.phone}.
             </p>
-            <p className="font-mono text-[10px] text-[#555]">REF: RFQ-{Date.now().toString(36).toUpperCase()}</p>
+            <p className="font-mono text-[10px] text-[#6E7681]">REF: RFQ-{Date.now().toString(36).toUpperCase()}</p>
           </div>
         </section>
       </main>
@@ -46,15 +46,14 @@ export default function ContactPage() {
   return (
     <main className="overflow-x-hidden w-full max-w-full">
       {/* Hero */}
-      <section className="relative min-h-[40vh] flex items-center border-b border-[#2A2A2A]">
+      <section className="relative min-h-[40vh] flex items-center border-b border-[#D6DAE0]">
         <div className="absolute inset-0 grid-pattern opacity-10" />
         <div className="max-w-[1400px] mx-auto px-6 pt-32 pb-16 w-full relative z-10">
           <div className="section-label mb-4">INITIATE CONTACT</div>
           <h1 className="text-[clamp(2rem,5vw,4rem)] font-black leading-[0.9] tracking-[-0.04em] mb-4">
-            REQUEST A
-            <span className="text-[#E61919]"> QUOTE</span>
+            Warehouse Safety Quote
           </h1>
-          <p className="font-mono text-sm text-[#9A9A9A] max-w-[600px]">
+          <p className="font-mono text-sm text-[#4A515B] max-w-[600px]">
             FILL OUT THE FORM BELOW. OUR ENGINEERS WILL PROVIDE A DETAILED PROPOSAL WITH CAD DRAWINGS, PRICING, AND LEAD TIME WITHIN 24-48 HOURS.
           </p>
         </div>
@@ -69,7 +68,7 @@ export default function ContactPage() {
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block font-mono text-[10px] tracking-[0.15em] text-[#9A9A9A] mb-2">
+                    <label className="block font-mono text-[10px] tracking-[0.15em] text-[#4A515B] mb-2">
                       [ NAME ] *
                     </label>
                     <input
@@ -77,12 +76,12 @@ export default function ContactPage() {
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full bg-[#0A0A0A] border border-[#2A2A2A] p-4 font-mono text-sm text-white focus:border-[#E61919] focus:outline-none transition-colors"
+                      className="w-full bg-white border border-[#D6DAE0] p-4 font-mono text-sm text-[#1C1F24] focus:border-[#F5A800] focus:outline-none transition-colors"
                       placeholder="Your full name"
                     />
                   </div>
                   <div>
-                    <label className="block font-mono text-[10px] tracking-[0.15em] text-[#9A9A9A] mb-2">
+                    <label className="block font-mono text-[10px] tracking-[0.15em] text-[#4A515B] mb-2">
                       [ EMAIL ] *
                     </label>
                     <input
@@ -90,7 +89,7 @@ export default function ContactPage() {
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full bg-[#0A0A0A] border border-[#2A2A2A] p-4 font-mono text-sm text-white focus:border-[#E61919] focus:outline-none transition-colors"
+                      className="w-full bg-white border border-[#D6DAE0] p-4 font-mono text-sm text-[#1C1F24] focus:border-[#F5A800] focus:outline-none transition-colors"
                       placeholder="your@company.com"
                     />
                   </div>
@@ -98,26 +97,26 @@ export default function ContactPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block font-mono text-[10px] tracking-[0.15em] text-[#9A9A9A] mb-2">
+                    <label className="block font-mono text-[10px] tracking-[0.15em] text-[#4A515B] mb-2">
                       [ COMPANY ]
                     </label>
                     <input
                       type="text"
                       value={formData.company}
                       onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                      className="w-full bg-[#0A0A0A] border border-[#2A2A2A] p-4 font-mono text-sm text-white focus:border-[#E61919] focus:outline-none transition-colors"
+                      className="w-full bg-white border border-[#D6DAE0] p-4 font-mono text-sm text-[#1C1F24] focus:border-[#F5A800] focus:outline-none transition-colors"
                       placeholder="Company name"
                     />
                   </div>
                   <div>
-                    <label className="block font-mono text-[10px] tracking-[0.15em] text-[#9A9A9A] mb-2">
+                    <label className="block font-mono text-[10px] tracking-[0.15em] text-[#4A515B] mb-2">
                       [ PHONE / WHATSAPP ]
                     </label>
                     <input
                       type="tel"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full bg-[#0A0A0A] border border-[#2A2A2A] p-4 font-mono text-sm text-white focus:border-[#E61919] focus:outline-none transition-colors"
+                      className="w-full bg-white border border-[#D6DAE0] p-4 font-mono text-sm text-[#1C1F24] focus:border-[#F5A800] focus:outline-none transition-colors"
                       placeholder="+1 (555) 000-0000"
                     />
                   </div>
@@ -125,13 +124,13 @@ export default function ContactPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block font-mono text-[10px] tracking-[0.15em] text-[#9A9A9A] mb-2">
+                    <label className="block font-mono text-[10px] tracking-[0.15em] text-[#4A515B] mb-2">
                       [ PRODUCT INTEREST ]
                     </label>
                     <select
                       value={formData.product}
                       onChange={(e) => setFormData({ ...formData, product: e.target.value })}
-                      className="w-full bg-[#0A0A0A] border border-[#2A2A2A] p-4 font-mono text-sm text-white focus:border-[#E61919] focus:outline-none transition-colors"
+                      className="w-full bg-white border border-[#D6DAE0] p-4 font-mono text-sm text-[#1C1F24] focus:border-[#F5A800] focus:outline-none transition-colors"
                     >
                       <option value="">Select product type</option>
                       <option value="steel-column-guards">Steel Column Guards</option>
@@ -144,21 +143,21 @@ export default function ContactPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="block font-mono text-[10px] tracking-[0.15em] text-[#9A9A9A] mb-2">
+                    <label className="block font-mono text-[10px] tracking-[0.15em] text-[#4A515B] mb-2">
                       [ EST. QUANTITY ]
                     </label>
                     <input
                       type="text"
                       value={formData.quantity}
                       onChange={(e) => setFormData({ ...formData, quantity: e.target.value })}
-                      className="w-full bg-[#0A0A0A] border border-[#2A2A2A] p-4 font-mono text-sm text-white focus:border-[#E61919] focus:outline-none transition-colors"
+                      className="w-full bg-white border border-[#D6DAE0] p-4 font-mono text-sm text-[#1C1F24] focus:border-[#F5A800] focus:outline-none transition-colors"
                       placeholder="e.g. 500 units"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block font-mono text-[10px] tracking-[0.15em] text-[#9A9A9A] mb-2">
+                  <label className="block font-mono text-[10px] tracking-[0.15em] text-[#4A515B] mb-2">
                     [ PROJECT DETAILS ] *
                   </label>
                   <textarea
@@ -166,7 +165,7 @@ export default function ContactPage() {
                     rows={5}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full bg-[#0A0A0A] border border-[#2A2A2A] p-4 font-mono text-sm text-white focus:border-[#E61919] focus:outline-none transition-colors resize-none"
+                    className="w-full bg-white border border-[#D6DAE0] p-4 font-mono text-sm text-[#1C1F24] focus:border-[#F5A800] focus:outline-none transition-colors resize-none"
                     placeholder="Describe your warehouse layout, rack system type, protection requirements, timeline..."
                   />
                 </div>
@@ -189,8 +188,8 @@ export default function ContactPage() {
                     { label: "WHATSAPP", value: companyInfo.whatsapp },
                   ].map((item) => (
                     <div key={item.label} className="flex items-center gap-3">
-                      <span className="font-mono text-[9px] tracking-[0.15em] text-[#E61919] w-16">[{item.label}]</span>
-                      <span className="font-mono text-xs text-[#9A9A9A]">{item.value}</span>
+                      <span className="font-mono text-[9px] tracking-[0.15em] text-[#B45309] w-16">[{item.label}]</span>
+                      <span className="font-mono text-xs text-[#4A515B]">{item.value}</span>
                     </div>
                   ))}
                 </div>
@@ -199,17 +198,17 @@ export default function ContactPage() {
               {/* Address */}
               <div className="card-industrial">
                 <h3 className="font-black text-sm mb-4 tracking-[-0.02em]">HEADQUARTERS</h3>
-                <p className="font-mono text-xs text-[#9A9A9A] leading-relaxed">{companyInfo.address}</p>
+                <p className="font-mono text-xs text-[#4A515B] leading-relaxed">{companyInfo.address}</p>
               </div>
 
               {/* Hours */}
               <div className="card-industrial">
                 <h3 className="font-black text-sm mb-4 tracking-[-0.02em]">OPERATIONS</h3>
-                <div className="space-y-2 font-mono text-xs text-[#9A9A9A]">
+                <div className="space-y-2 font-mono text-xs text-[#4A515B]">
                   <p>MON-FRI: 08:00 - 18:00 (GMT+8)</p>
                   <p>SAT: 08:00 - 12:00 (GMT+8)</p>
                   <p>SUN: CLOSED</p>
-                  <p className="text-[10px] text-[#555] mt-2">24HR EMERGENCY LINE AVAILABLE</p>
+                  <p className="text-[10px] text-[#6E7681] mt-2">24HR EMERGENCY LINE AVAILABLE</p>
                 </div>
               </div>
 
@@ -218,14 +217,14 @@ export default function ContactPage() {
                 href={`https://wa.me/${companyInfo.whatsapp.replace(/[^0-9]/g, "")}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="card-industrial flex items-center gap-4 hover:border-[#4AF626] transition-colors cursor-pointer block"
+                className="card-industrial flex items-center gap-4 hover:border-[#22A45D] transition-colors cursor-pointer block"
               >
                 <div className="w-12 h-12 bg-[#25D366] flex items-center justify-center">
                   <span className="text-white font-bold text-lg">WA</span>
                 </div>
                 <div>
                   <div className="font-black text-sm mb-0.5 tracking-[-0.02em]">WHATSAPP CHAT</div>
-                  <div className="font-mono text-[10px] text-[#555]">INSTANT RESPONSE DURING BUSINESS HOURS</div>
+                  <div className="font-mono text-[10px] text-[#6E7681]">INSTANT RESPONSE DURING BUSINESS HOURS</div>
                 </div>
               </a>
             </div>
@@ -234,7 +233,7 @@ export default function ContactPage() {
       </section>
 
       {/* Internal Links — Product Lines */}
-      <section className="py-16 bg-[#121212] border-t border-[#2A2A2A]">
+      <section className="py-16 bg-[#E9ECEF] border-t border-[#D6DAE0]">
         <div className="max-w-[1400px] mx-auto px-6">
           <div className="section-label mb-6">BROWSE OUR PROTECTION LINES</div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -244,8 +243,8 @@ export default function ContactPage() {
               { title: "Safety Bollard →", desc: "Flexible HDPE & fixed steel bollards. -40°C cold storage rated, 15+ year UV life." },
             ].map((link) => (
               <Link key={link.title} href="/products" className="card-industrial group">
-                <h3 className="font-black text-sm mb-2 group-hover:text-[#E61919] transition-colors">{link.title}</h3>
-                <p className="font-mono text-[10px] text-[#9A9A9A] leading-relaxed">{link.desc}</p>
+                <h3 className="font-black text-sm mb-2 group-hover:text-[#B45309] transition-colors">{link.title}</h3>
+                <p className="font-mono text-[10px] text-[#4A515B] leading-relaxed">{link.desc}</p>
               </Link>
             ))}
           </div>
@@ -257,7 +256,7 @@ export default function ContactPage() {
         <div className="max-w-[900px] mx-auto px-6">
           <div className="section-label mb-4">ORDERING & SHIPPING FAQ</div>
           <h2 className="text-[clamp(1.5rem,3vw,2.5rem)] font-black leading-[0.95] tracking-[-0.03em] mb-10">
-            GOT <span className="text-[#E61919]">QUESTIONS?</span>
+            GOT <span className="text-[#B45309]">QUESTIONS?</span>
           </h2>
           <div className="space-y-3">
             {[
@@ -268,11 +267,11 @@ export default function ContactPage() {
               { q: "What warranty and after-sales support do you provide?", a: "All AEGIS products carry a minimum 10-year warranty against manufacturing defects. Steel products are warranted against structural failure under rated impact conditions. HDPE products are warranted against UV degradation for 15 years. We maintain a dedicated after-sales engineering team reachable via email and WhatsApp for installation guidance, technical questions, and warranty claims." },
             ].map((faq, i) => (
               <details key={i} className="card-industrial group cursor-pointer">
-                <summary className="font-black text-sm tracking-[-0.02em] py-2 list-none flex justify-between items-center group-hover:text-[#E61919] transition-colors">
+                <summary className="font-black text-sm tracking-[-0.02em] py-2 list-none flex justify-between items-center group-hover:text-[#B45309] transition-colors">
                   {faq.q}
-                  <span className="font-mono text-[#E61919] text-lg ml-4 shrink-0">+</span>
+                  <span className="font-mono text-[#B45309] text-lg ml-4 shrink-0">+</span>
                 </summary>
-                <p className="font-mono text-[10px] text-[#9A9A9A] leading-relaxed mt-3 pt-3 border-t border-[#2A2A2A]">{faq.a}</p>
+                <p className="font-mono text-[10px] text-[#4A515B] leading-relaxed mt-3 pt-3 border-t border-[#D6DAE0]">{faq.a}</p>
               </details>
             ))}
           </div>
