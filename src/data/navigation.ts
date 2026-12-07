@@ -11,7 +11,7 @@ export const companyInfo = {
   shortName: "AEGIS",
   tagline: "Rack Protector · Warehouse Barrier · Safety Bollard",
   phone: "+86-571-8888-0000",
-  email: "inquiry@aegis-industrial.com",
+  email: "sales@100guards.com",
   whatsapp: "+86-138-0000-0000",
   address: "No. 88, Jingang Road, Hangzhou Bay Industrial Zone, Zhejiang, China",
   certifications: ["ISO 9001:2015", "ISO 14001", "CE", "OSHA Compliant", "ANSI MH16.1"],

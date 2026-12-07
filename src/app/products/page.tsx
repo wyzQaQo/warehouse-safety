@@ -2,183 +2,284 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { products, productCategories } from "@/data/products";
+import { products, productCategories, rackProtectorFaqs } from "@/data/products";
+import SpotlightCard from "@/components/ui/SpotlightCard";
+
+const productImageSchema = products.flatMap((product) =>
+  product.gallery.map((image, index) => ({
+    "@type": "ImageObject",
+    contentUrl: `https://100guards.com${image}`,
+    name: `${product.name} warehouse protection photo ${index + 1}`,
+    description: `${product.name} for warehouse collision protection, rack safety, and industrial facility protection.`,
+  }))
+ );
+
+const productSchema = products.map((product) => ({
+  "@type": "Product",
+  name: product.name,
+  description: product.description,
+  image: `https://100guards.com${product.image}`,
+  category: product.category,
+  brand: { "@type": "Brand", name: "AEGIS Industrial Safety" },
+  manufacturer: { "@type": "Organization", name: "AEGIS Industrial Safety" },
+}));
 
 export default function ProductsPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
 
-  const filteredProducts = selectedCategory === "all"
-    ? products
-    : products.filter((p) => p.category === selectedCategory);
+  const filteredProducts =
+    selectedCategory === "all"
+      ? products
+      : products.filter((p) => p.category === selectedCategory);
 
-  const selectedCatData = selectedCategory !== "all"
-    ? productCategories.find((c) => c.name === selectedCategory)
-    : null;
+  const selectedCatData =
+    selectedCategory !== "all"
+      ? productCategories.find((c) => c.name === selectedCategory)
+      : null;
 
   return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@graph": [
+              ...productImageSchema,
+              ...productSchema,
+              {
+                "@type": "FAQPage",
+                mainEntity: rackProtectorFaqs.map((faq) => ({
+                  "@type": "Question",
+                  name: faq.question,
+                  acceptedAnswer: { "@type": "Answer", text: faq.answer },
+                })),
+              },
+            ],
+          }),
+        }}
+      />
     <main className="overflow-x-hidden w-full max-w-full">
       {/* Hero */}
-      <section className="relative min-h-[40vh] flex items-center border-b border-[#2A2A2A]">
-        <div className="absolute inset-0 grid-pattern opacity-10" />
-        <div className="max-w-[1400px] mx-auto px-6 pt-32 pb-16 w-full relative z-10">
+      <section className="relative border-b border-[#D6DAE0]">
+        <div className="absolute inset-0 grid-pattern opacity-10" aria-hidden="true" />
+        <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 pt-32 pb-14">
           <div className="section-label mb-4">PRODUCT CATALOG</div>
-          <h1 className="text-[clamp(2rem,5vw,4rem)] font-black leading-[0.9] tracking-[-0.04em] mb-3">
-            THREE LINES.
-            <span className="text-[#E61919]"> COMPLETE</span>
-            <br />
-            PROTECTION.
+          <h1 className="text-[clamp(2rem,5vw,4rem)] font-black leading-[0.9] tracking-[-0.04em] mb-6 max-w-[18ch]">
+            Rack Protector &amp; Warehouse Barrier Systems
           </h1>
-
-          {/* Three Line Pills */}
-          <div className="flex flex-wrap gap-3 mb-4">
+          <div className="mb-5 flex flex-wrap gap-x-6 gap-y-2" aria-label="Product lines">
             {productCategories.map((cat) => (
-              <div key={cat.slug} className="flex items-center gap-2 bg-[#161616] border border-[#2A2A2A] px-3 py-1.5">
-                <span className="font-mono text-[10px] text-[#E61919] font-bold">{cat.icon}</span>
-                <span className="font-mono text-[10px] text-[#9A9A9A] tracking-[0.1em]">{cat.name.toUpperCase()} ({cat.count})</span>
+              <div key={cat.slug} className="font-mono text-[13px] tracking-[0.15em] text-[#4A515B]">
+                <span className="font-bold text-[#B45309]">{cat.icon}</span>{" "}
+                {cat.name.toUpperCase()} ({cat.count})
               </div>
             ))}
           </div>
-
-          <p className="font-mono text-sm text-[#9A9A9A] max-w-[600px]">
-            EVERY PRODUCT ENGINEERED TO WITHSTAND REAL-WORLD IMPACT SCENARIOS. MATERIAL CERTIFICATIONS WITH EVERY ORDER. BOLT-ON INSTALLATION — NO DOWNTIME.
+          <p className="font-mono text-sm text-[#4A515B] max-w-[62ch]">
+            EVERY PRODUCT ENGINEERED TO WITHSTAND REAL-WORLD IMPACT SCENARIOS. MATERIAL
+            CERTIFICATIONS WITH EVERY ORDER. BOLT-ON INSTALLATION — NO DOWNTIME.
           </p>
         </div>
       </section>
 
-      {/* Category Filter */}
-      <section className="border-b border-[#2A2A2A] bg-[#121212] sticky top-[72px] z-40">
-        <div className="max-w-[1400px] mx-auto px-6 py-3 flex flex-wrap items-center gap-2">
-          <button
-            onClick={() => setSelectedCategory("all")}
-            className={`font-mono text-[10px] tracking-[0.15em] px-4 py-2 border transition-colors ${
-              selectedCategory === "all"
-                ? "border-[#E61919] bg-[#E61919] text-white"
-                : "border-[#2A2A2A] text-[#9A9A9A] hover:border-[#E61919]"
-            }`}
+      {/* Category Filter — connected segmented control */}
+      <section className="border-b border-[#D6DAE0] bg-[#E9ECEF] sticky top-[72px] z-40">
+        <div className="w-full max-w-[1400px] mx-auto px-6 py-3">
+          <div
+            role="tablist"
+            aria-label="Product categories"
+            className="flex flex-wrap items-center border border-[#D6DAE0] w-fit max-w-full"
           >
-            ALL ({products.length})
-          </button>
-          {productCategories.map((cat) => (
             <button
-              key={cat.slug}
-              onClick={() => setSelectedCategory(cat.name)}
-              className={`font-mono text-[10px] tracking-[0.15em] px-4 py-2 border transition-colors ${
-                selectedCategory === cat.name
-                  ? "border-[#E61919] bg-[#E61919] text-white"
-                  : "border-[#2A2A2A] text-[#9A9A9A] hover:border-[#E61919]"
+              role="tab"
+              aria-selected={selectedCategory === "all"}
+              onClick={() => setSelectedCategory("all")}
+              className={`font-mono text-[13px] tracking-[0.15em] px-4 py-2.5 transition-colors duration-150 ${
+                selectedCategory === "all"
+                  ? "bg-[#F5A800] text-[#1C1F24]"
+                  : "text-[#4A515B] hover:text-[#B45309]"
               }`}
             >
-              {cat.icon} {cat.name.toUpperCase()} ({cat.count})
+              ALL ({products.length})
             </button>
-          ))}
+            {productCategories.map((cat) => {
+              const active = selectedCategory === cat.name;
+              return (
+                <button
+                  key={cat.slug}
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setSelectedCategory(cat.name)}
+                  className={`font-mono text-[13px] tracking-[0.15em] px-4 py-2.5 border-l border-[#D6DAE0] transition-colors duration-150 ${
+                    active
+                      ? "bg-[#F5A800] text-[#1C1F24]"
+                      : "text-[#4A515B] hover:text-[#B45309]"
+                  }`}
+                >
+                  {cat.icon} {cat.name.toUpperCase()} ({cat.count})
+                </button>
+              );
+            })}
+          </div>
         </div>
       </section>
 
       {/* Category Hero (when filtered) */}
       {selectedCatData && (
-        <section className="border-b border-[#2A2A2A] bg-[#121212]">
-          <div className="max-w-[1400px] mx-auto px-6 py-10">
+        <section className="border-b border-[#D6DAE0] bg-[#E9ECEF]">
+          <div className="w-full max-w-[1400px] mx-auto px-6 py-12">
             <div className="flex flex-col md:flex-row gap-8 items-start">
-              <div className="w-full md:w-64 h-40 shrink-0 border border-[#2A2A2A] overflow-hidden relative">
+              <div className="w-full md:w-72 h-44 shrink-0 border border-[#D6DAE0] overflow-hidden relative">
                 <img
                   src={selectedCatData.heroImage}
                   alt={selectedCatData.name}
-                  className="w-full h-full object-cover opacity-50 mix-blend-luminosity"
+                  className="w-full h-full object-cover opacity-100"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#121212]" />
-                <div className="absolute bottom-3 left-3 font-mono text-[#E61919] font-black text-lg">{selectedCatData.icon}</div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0F1115]/90" />
+                <div className="absolute bottom-3 left-3 font-mono text-[#F5A800] font-black text-lg">
+                  {selectedCatData.icon}
+                </div>
               </div>
-              <div className="flex-1">
+              <div className="flex-1 min-w-0">
                 <h2 className="text-2xl font-black tracking-[-0.03em] mb-3">
                   {selectedCatData.name.toUpperCase()}
                 </h2>
-                <p className="font-mono text-xs text-[#9A9A9A] leading-relaxed mb-4 max-w-[600px]">
+                <p className="font-mono text-sm text-[#4A515B] leading-relaxed mb-6 max-w-[62ch]">
                   {selectedCatData.description}
                 </p>
-                <div className="flex flex-wrap gap-2">
+                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 max-w-[720px]">
                   {selectedCatData.keySpecs.map((spec) => (
-                    <span key={spec} className="font-mono text-[8px] tracking-[0.15em] text-[#E61919] border border-[#E61919]/30 bg-[#E61919]/5 px-2 py-1">
-                      {spec}
-                    </span>
+                    <div
+                      key={spec}
+                      className="flex items-baseline gap-3 border-b border-[#D6DAE0] pb-2"
+                    >
+                      <dt className="font-mono text-[13px] tracking-[0.15em] text-[#4A515B]">
+                        {spec}
+                      </dt>
+                    </div>
                   ))}
-                </div>
+                </dl>
               </div>
             </div>
           </div>
         </section>
       )}
 
+      <section className="border-t border-[#D6DAE0] bg-[#E9ECEF] py-16">
+        <div className="w-full max-w-[1400px] mx-auto px-6">
+          <div className="section-label mb-4">RACK PROTECTOR FAQ</div>
+          <h2 className="text-2xl font-black tracking-[-0.03em] mb-8">Selecting protection for pallet-rack traffic</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {rackProtectorFaqs.map((faq) => (
+              <article key={faq.question}>
+                <h3 className="font-mono text-sm font-bold mb-3">{faq.question}</h3>
+                <p className="font-mono text-xs text-[#4A515B] leading-relaxed">{faq.answer}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Products Grid */}
       <section className="py-16">
-        <div className="max-w-[1400px] mx-auto px-6">
+        <div className="w-full max-w-[1400px] mx-auto px-6">
           {filteredProducts.length === 0 ? (
             <div className="text-center py-20">
-              <div className="font-mono text-[#555] text-lg mb-2">NO PRODUCTS FOUND</div>
-              <p className="font-mono text-xs text-[#555]">Try selecting a different category.</p>
+              <div className="font-mono text-[#4A515B] text-lg mb-2">NO PRODUCTS FOUND</div>
+              <p className="font-mono text-sm text-[#4A515B]">Try selecting a different category.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 items-stretch">
               {filteredProducts.map((product) => (
-                <div key={product.id} className="card-industrial group flex flex-col">
-                  {/* Image */}
-                  <div className="relative h-52 mb-5 overflow-hidden shrink-0">
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      className="w-full h-full object-cover opacity-50 group-hover:opacity-70 transition-all duration-500 group-hover:scale-105 mix-blend-luminosity"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#161616] via-transparent to-transparent" />
-                    <div className="absolute top-3 left-3 flex items-center gap-2">
-                      <span className="font-mono text-[9px] tracking-[0.2em] text-[#E61919] bg-[#0A0A0A]/90 px-2 py-1 border border-[#E61919]/30">
-                        {product.category.toUpperCase()}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Content */}
-                  <div className="flex-1 flex flex-col">
-                    <h3 className="text-base font-black tracking-[-0.03em] mb-2 group-hover:text-[#E61919] transition-colors leading-tight">
-                      {product.name}
-                    </h3>
-                    <p className="font-mono text-[10px] text-[#9A9A9A] leading-relaxed mb-4 line-clamp-3">
-                      {product.description}
-                    </p>
-
-                    {/* Key Specs Strip */}
-                    <div className="flex flex-wrap gap-1 mb-4">
-                      {product.features.slice(0, 4).map((f) => (
-                        <span key={f.label} className="font-mono text-[7px] tracking-[0.1em] text-[#555] bg-[#0A0A0A] px-2 py-0.5 border border-[#2A2A2A]">
-                          {f.label}: {f.value}
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* Applications */}
-                    <div className="mb-5">
-                      <div className="font-mono text-[7px] tracking-[0.15em] text-[#555] mb-1.5">APPLICATIONS</div>
-                      <div className="flex flex-wrap gap-1">
-                        {product.applications.slice(0, 3).map((app) => (
-                          <span key={app} className="font-mono text-[7px] text-[#9A9A9A] border border-[#2A2A2A] px-1.5 py-0.5">
-                            {app}
-                          </span>
+                <SpotlightCard key={product.id} className="h-full">
+                  <article className="card-industrial group flex flex-col h-full">
+                    {/* Image */}
+                    <div className="relative h-52 mb-6 overflow-hidden shrink-0 bg-[#E9ECEF]">
+                      <img
+                        src={product.image}
+                        alt={`${product.name} - warehouse collision protection`}
+                        title={`${product.name} | AEGIS Industrial Safety`}
+                        className="w-full h-full object-cover opacity-100 mix-blend-multiply group-hover:opacity-100 transition-opacity duration-500"
+                      />
+                      <div className="absolute bottom-3 right-3 flex gap-1" aria-label={`${product.name} product image gallery`}>
+                        {product.gallery.map((image, index) => (
+                          <img
+                            key={image}
+                            src={image}
+                            alt={`${product.name} detail ${index + 1}`}
+                            title={`${product.name} detail ${index + 1}`}
+                            className="h-10 w-10 object-cover border border-[#D6DAE0] bg-[#E9ECEF] mix-blend-multiply"
+                            loading="lazy"
+                          />
                         ))}
+                      </div>
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#E9ECEF] via-transparent to-transparent" />
+                      <div className="absolute top-3 left-3">
+                        <span className="font-mono text-[13px] tracking-[0.2em] text-[#B45309]">
+                          {product.category.toUpperCase()}
+                        </span>
                       </div>
                     </div>
 
-                    {/* CTA */}
-                    <div className="mt-auto flex gap-3">
-                      <Link
-                        href="/contact"
-                        className="flex-1 text-center btn-industrial btn-primary text-[10px] px-3 py-2"
-                      >
-                        REQUEST QUOTE
-                      </Link>
-                      <button className="btn-industrial text-[10px] px-3 py-2">
-                        DATASHEET
-                      </button>
+                    {/* Content */}
+                    <div className="flex-1 flex flex-col">
+                      <h3 className="text-lg font-black tracking-[-0.03em] mb-3 group-hover:text-[#B45309] transition-colors duration-150 leading-tight">
+                        {product.name}
+                      </h3>
+                      <p className="font-mono text-xs text-[#4A515B] leading-relaxed mb-6 line-clamp-3">
+                        {product.description}
+                      </p>
+
+                      {/* Key Specs — plain typographic rows, no bordered chips */}
+                      <dl className="mb-6">
+                        {product.features.slice(0, 4).map((f) => (
+                          <div
+                            key={f.label}
+                            className="flex items-baseline justify-between gap-4 border-b border-[#D6DAE0] py-1.5"
+                          >
+                            <dt className="font-mono text-[13px] tracking-[0.12em] text-[#4A515B] shrink-0">
+                              {f.label}
+                            </dt>
+                            <dd className="font-mono text-[13px] text-[#1C1F24] text-right">
+                              {f.value}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+
+                      {/* Applications */}
+                      <div className="mb-6">
+                        <div className="font-mono text-[13px] tracking-[0.15em] text-[#4A515B] mb-2">
+                          APPLICATIONS
+                        </div>
+                        <ul className="space-y-1">
+                          {product.applications.slice(0, 3).map((app) => (
+                            <li
+                              key={app}
+                              className="font-mono text-[13px] text-[#4A515B] border-l-2 border-[#F5A800] pl-3"
+                            >
+                              {app}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {/* CTA — one primary action, datasheet demoted to a link */}
+                      <div className="mt-auto pt-2 flex items-center gap-4">
+                        <Link
+                          href="/contact"
+                          className="btn-industrial btn-primary text-[13px] px-4 py-2.5"
+                        >
+                          REQUEST QUOTE
+                        </Link>
+                        <button className="font-mono text-[13px] tracking-[0.15em] text-[#4A515B] hover:text-[#B45309] transition-colors duration-150 underline underline-offset-4">
+                          DATASHEET
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                </div>
+                  </article>
+                </SpotlightCard>
               ))}
             </div>
           )}
@@ -186,21 +287,22 @@ export default function ProductsPage() {
       </section>
 
       {/* Bottom CTA */}
-      <section className="py-16 border-t border-[#2A2A2A] bg-[#121212]">
-        <div className="max-w-[1400px] mx-auto px-6 text-center">
+      <section className="py-16 border-t border-[#D6DAE0] bg-[#E9ECEF]">
+        <div className="w-full max-w-[1400px] mx-auto px-6 text-center">
           <div className="section-label inline-block mb-4">CUSTOM REQUIREMENTS</div>
           <h2 className="text-[clamp(1.5rem,3vw,2.5rem)] font-black tracking-[-0.03em] mb-4">
-            NEED CUSTOM <span className="text-[#E61919]">DIMENSIONS?</span>
+            NEED CUSTOM <span className="text-[#B45309]">DIMENSIONS?</span>
           </h2>
-          <p className="font-mono text-sm text-[#9A9A9A] max-w-[500px] mx-auto mb-6">
-            OUR ENGINEERING TEAM CAN MODIFY ANY PRODUCT ACROSS ALL THREE LINES TO YOUR EXACT WAREHOUSE SPECIFICATIONS. SEND US YOUR LAYOUT DRAWINGS.
+          <p className="font-mono text-sm text-[#4A515B] max-w-[62ch] mx-auto mb-8">
+            OUR ENGINEERING TEAM CAN MODIFY ANY PRODUCT ACROSS ALL THREE LINES TO YOUR EXACT
+            WAREHOUSE SPECIFICATIONS. SEND US YOUR LAYOUT DRAWINGS.
           </p>
-          <div className="flex flex-wrap justify-center gap-4 mb-8">
+          <div className="flex flex-wrap justify-center gap-6 mb-8">
             {productCategories.map((cat) => (
               <button
                 key={cat.slug}
                 onClick={() => setSelectedCategory(cat.name)}
-                className="font-mono text-[9px] tracking-[0.15em] text-[#9A9A9A] border border-[#2A2A2A] px-4 py-2 hover:border-[#E61919] hover:text-[#E61919] transition-colors"
+                className="font-mono text-[13px] tracking-[0.15em] text-[#4A515B] hover:text-[#B45309] transition-colors duration-150"
               >
                 {cat.icon} {cat.name.toUpperCase()}
               </button>
@@ -212,5 +314,6 @@ export default function ProductsPage() {
         </div>
       </section>
     </main>
+    </>
   );
 }

@@ -1,27 +1,31 @@
 @import "tailwindcss";
 
 /* ============================================
-   INDUSTRIAL BRUTALISM DESIGN SYSTEM
+   INDUSTRIAL SAFETY DESIGN SYSTEM — LIGHT
    Warehouse Safety — Collision Protection B2B
-   Substrate: Tactical Telemetry (Dark)
-   Accent: Hazard Red #E61919
+   Substrate: Concrete Light / Galvanized Steel
+   Accent: Safety Amber #F5A800
+   Theme rework 2026-12-04 — replaced the dark
+   "Tactical Telemetry" palette (black/grey + red)
+   with an industrial safety colour system.
    ============================================ */
 
 :root {
-  --bg-primary: #0A0A0A;
-  --bg-secondary: #121212;
-  --bg-card: #161616;
-  --fg-primary: #EAEAEA;
-  --fg-secondary: #9A9A9A;
-  --fg-muted: #555555;
-  --accent: #E61919;
-  --accent-glow: #FF2A2A;
-  --border: #2A2A2A;
-  --border-strong: #3A3A3A;
-  --terminal-green: #4AF626;
+  --bg-primary: #F4F5F7;
+  --bg-secondary: #E9ECEF;
+  --bg-card: #FFFFFF;
+  --fg-primary: #1C1F24;
+  --fg-secondary: #4A515B;
+  --fg-muted: #6E7681;
+  --accent: #F5A800;
+  --accent-strong: #B45309;
+  --accent-glow: #FFC400;
+  --border: #D6DAE0;
+  --border-strong: #B4BCC6;
+  --terminal-green: #15803D;
   --font-display: 'Satoshi', 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
-  --noise-opacity: 0.04;
+  --noise-opacity: 0.025;
 }
 
 /* --- Fonts --- */
@@ -35,11 +39,16 @@
   src: url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
 }
 
-/* --- Base Reset --- */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* --- Base Reset ---
+   NOTE: must live inside @layer base. An unlayered universal reset beats
+   every @layer rule in the cascade, which silently disabled all Tailwind
+   margin/padding utilities (mx-auto, py-*, mb-*, ...) site-wide. */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 }
 
 html {
@@ -51,32 +60,13 @@ html {
 
 body {
   background: var(--bg-primary);
+  color: var(--fg-primary);
   overflow-x: hidden;
   position: relative;
   min-height: 100dvh;
 }
 
-/* --- CRT Scanlines Overlay --- */
-body::after {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 9999;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0, 0, 0, 0.08) 2px,
-    rgba(0, 0, 0, 0.08) 4px
-  );
-  opacity: 0.3;
-}
-
-/* --- Noise Overlay --- */
+/* --- Fine industrial grain (kept very light on a pale substrate) --- */
 body::before {
   content: "";
   position: fixed;
@@ -98,6 +88,7 @@ h1, h2, h3, h4 {
   letter-spacing: -0.03em;
   line-height: 0.95;
   text-transform: uppercase;
+  color: var(--fg-primary);
 }
 
 .mono {
@@ -106,9 +97,9 @@ h1, h2, h3, h4 {
   text-transform: uppercase;
 }
 
-/* --- Accent Glow --- */
+/* --- Accent Glow (soft amber halo on key CTAs) --- */
 .accent-glow {
-  text-shadow: 0 0 40px rgba(230, 25, 25, 0.4), 0 0 80px rgba(230, 25, 25, 0.2);
+  text-shadow: 0 0 40px rgba(245, 168, 0, 0.35), 0 0 80px rgba(245, 168, 0, 0.18);
 }
 
 /* --- Border Styles --- */
@@ -123,8 +114,8 @@ h1, h2, h3, h4 {
 /* --- Grid Line Pattern --- */
 .grid-pattern {
   background-image:
-    linear-gradient(rgba(42, 42, 42, 0.3) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(42, 42, 42, 0.3) 1px, transparent 1px);
+    linear-gradient(rgba(180, 188, 198, 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(180, 188, 198, 0.35) 1px, transparent 1px);
   background-size: 60px 60px;
 }
 
@@ -139,14 +130,14 @@ h1, h2, h3, h4 {
   50% { opacity: 0; }
 }
 
-/* --- Hazard Stripes --- */
+/* --- Hazard Stripes (safety amber + charcoal — the classic safety look) --- */
 .hazard-stripes {
   background: repeating-linear-gradient(
     -45deg,
     var(--accent),
-    var(--accent) 10px,
-    var(--bg-primary) 10px,
-    var(--bg-primary) 20px
+    var(--accent) 12px,
+    #1C1F24 12px,
+    #1C1F24 24px
   );
 }
 
@@ -154,16 +145,16 @@ h1, h2, h3, h4 {
   background: repeating-linear-gradient(
     -45deg,
     var(--accent),
-    var(--accent) 4px,
-    transparent 4px,
-    transparent 8px
+    var(--accent) 5px,
+    transparent 5px,
+    transparent 10px
   );
 }
 
-/* --- Glitch Text Effect --- */
+/* --- Glitch Text Effect (amber, restrained on a light background) --- */
 .glitch-text {
   position: relative;
-  color: var(--fg-primary);
+  color: var(--accent-strong);
   animation: glitch-skew 4s infinite linear alternate-reverse;
 }
 
@@ -186,7 +177,7 @@ h1, h2, h3, h4 {
 
 .glitch-text::after {
   left: -2px;
-  text-shadow: -2px 0 #00ffff;
+  text-shadow: -2px 0 #8FA3B8;
   clip: rect(44px, 450px, 56px, 0);
   animation: glitch-anim2 5s infinite linear alternate-reverse;
 }
@@ -244,7 +235,7 @@ h1, h2, h3, h4 {
   letter-spacing: 0.15em;
   text-transform: uppercase;
   border: 1px solid var(--border-strong);
-  background: transparent;
+  background: var(--bg-card);
   color: var(--fg-primary);
   cursor: pointer;
   transition: all 0.2s ease;
@@ -275,7 +266,7 @@ h1, h2, h3, h4 {
 .btn-industrial.btn-primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: #1C1F24;
 }
 
 .btn-industrial.btn-primary:hover {
@@ -335,7 +326,7 @@ h1, h2, h3, h4 {
   font-family: var(--font-mono);
   font-size: 0.65rem;
   letter-spacing: 0.25em;
-  color: var(--accent);
+  color: var(--accent-strong);
   text-transform: uppercase;
   margin-bottom: 1rem;
 }
@@ -364,10 +355,10 @@ h1, h2, h3, h4 {
   height: 20px;
 }
 
-.corner-accent.top-left { top: 10px; left: 10px; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); }
-.corner-accent.top-right { top: 10px; right: 10px; border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); }
-.corner-accent.bottom-left { bottom: 10px; left: 10px; border-bottom: 2px solid var(--accent); border-left: 2px solid var(--accent); }
-.corner-accent.bottom-right { bottom: 10px; right: 10px; border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+.corner-accent.top-left { top: 10px; left: 10px; border-top: 2px solid var(--accent-strong); border-left: 2px solid var(--accent-strong); }
+.corner-accent.top-right { top: 10px; right: 10px; border-top: 2px solid var(--accent-strong); border-right: 2px solid var(--accent-strong); }
+.corner-accent.bottom-left { bottom: 10px; left: 10px; border-bottom: 2px solid var(--accent-strong); border-left: 2px solid var(--accent-strong); }
+.corner-accent.bottom-right { bottom: 10px; right: 10px; border-bottom: 2px solid var(--accent-strong); border-right: 2px solid var(--accent-strong); }
 
 /* --- Scrollbar --- */
 ::-webkit-scrollbar {
@@ -389,13 +380,13 @@ h1, h2, h3, h4 {
 /* --- Selection --- */
 ::selection {
   background: var(--accent);
-  color: var(--fg-primary);
+  color: #1C1F24;
 }
 
 /* --- Animations --- */
 @keyframes pulse-red {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(230, 25, 25, 0.4); }
-  50% { box-shadow: 0 0 20px 10px rgba(230, 25, 25, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 168, 0, 0.45); }
+  50% { box-shadow: 0 0 20px 10px rgba(245, 168, 0, 0); }
 }
 
 .pulse-red {
