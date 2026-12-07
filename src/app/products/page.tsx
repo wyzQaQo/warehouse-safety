@@ -134,7 +134,7 @@ export default function ProductsPage() {
                 <img
                   src={selectedCatData.heroImage}
                   alt={selectedCatData.name}
-                  className="w-full h-full object-cover opacity-100"
+                  className="w-full h-full object-contain object-center p-4 opacity-100 mix-blend-multiply"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0F1115]/90" />
                 <div className="absolute bottom-3 left-3 font-mono text-[#F5A800] font-black text-lg">
@@ -195,12 +195,12 @@ export default function ProductsPage() {
                 <SpotlightCard key={product.id} className="h-full">
                   <article className="card-industrial group flex flex-col h-full">
                     {/* Image */}
-                    <div className="relative h-52 mb-6 overflow-hidden shrink-0 bg-[#E9ECEF]">
+                    <div className="relative w-full aspect-[4/3] lg:aspect-square mb-6 overflow-hidden shrink-0 bg-[#E9ECEF]">
                       <img
                         src={product.image}
                         alt={`${product.name} - warehouse collision protection`}
                         title={`${product.name} | AEGIS Industrial Safety`}
-                        className="w-full h-full object-cover opacity-100 mix-blend-multiply group-hover:opacity-100 transition-opacity duration-500"
+                        className="w-full h-full object-contain object-center p-5 opacity-100 mix-blend-multiply transition-opacity duration-500"
                       />
                       <div className="absolute bottom-3 right-3 flex gap-1" aria-label={`${product.name} product image gallery`}>
                         {product.gallery.map((image, index) => (
@@ -209,7 +209,7 @@ export default function ProductsPage() {
                             src={image}
                             alt={`${product.name} detail ${index + 1}`}
                             title={`${product.name} detail ${index + 1}`}
-                            className="h-10 w-10 object-cover border border-[#D6DAE0] bg-[#E9ECEF] mix-blend-multiply"
+                            className="h-11 w-11 object-contain p-1 border border-[#D6DAE0] bg-[#E9ECEF] mix-blend-multiply"
                             loading="lazy"
                           />
                         ))}
