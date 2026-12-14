@@ -84,7 +84,7 @@ function HeroSection() {
               <img
                 src="/images/warehouse-protection/modular-steel-warehouse-barrier.webp"
                 alt="Modular steel warehouse safety barrier system"
-                className="w-full h-full object-contain object-center p-6 opacity-100"
+                className="w-full h-full object-contain object-center p-6 pb-24 opacity-100 mix-blend-multiply"
               />
               <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#0F1115]/95 p-6">
                 <div className="flex justify-between items-end">
@@ -245,9 +245,8 @@ function ThreeProductLines() {
               {(lineProducts[cat.name] || []).map((p, i) => (
                 <Link key={p.title} href="/products" className="card-industrial group cursor-pointer relative overflow-hidden">
                   <div className="flex flex-col md:flex-row gap-4">
-                    <div className="relative w-full md:w-44 md:h-auto md:aspect-square shrink-0 overflow-hidden">
+                    <div className="relative w-full md:w-52 md:h-auto md:aspect-square shrink-0 overflow-hidden">
                       <img src={p.img} alt={p.title} className="w-full h-full object-contain object-center p-3 opacity-100 mix-blend-multiply transition-all duration-500 group-hover:scale-105" />
-                      <div className="absolute inset-0 bg-gradient-to-r from-transparent to-white" />
                     </div>
                     <div className="flex-1 py-2">
                       <div className="flex flex-wrap gap-2 mb-3">
