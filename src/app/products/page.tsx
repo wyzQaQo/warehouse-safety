@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { products, productCategories, rackProtectorFaqs } from "@/data/products";
+import { specLines, specRows, marketPriceBands, pricingModel, oshaFaq } from "@/data/specComparison";
 import SpotlightCard from "@/components/ui/SpotlightCard";
 
 const productImageSchema = products.flatMap((product) =>
@@ -55,6 +56,14 @@ export default function ProductsPage() {
                   acceptedAnswer: { "@type": "Answer", text: faq.answer },
                 })),
               },
+              {
+                "@type": "FAQPage",
+                mainEntity: oshaFaq.map((faq) => ({
+                  "@type": "Question",
+                  name: faq.question,
+                  acceptedAnswer: { "@type": "Answer", text: faq.answer },
+                })),
+              },
             ],
           }),
         }}
@@ -66,7 +75,7 @@ export default function ProductsPage() {
         <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 pt-32 pb-14">
           <div className="section-label mb-4">PRODUCT CATALOG</div>
           <h1 className="text-[clamp(2rem,5vw,4rem)] font-black leading-[0.9] tracking-[-0.04em] mb-6 max-w-[18ch]">
-            Rack Protector &amp; Warehouse Barrier Systems
+            Rack Protectors &amp; Warehouse Barrier Systems
           </h1>
           <div className="mb-5 flex flex-wrap gap-x-6 gap-y-2" aria-label="Product lines">
             {productCategories.map((cat) => (
@@ -181,6 +190,24 @@ export default function ProductsPage() {
         </div>
       </section>
 
+      {/* OSHA & COMPLIANCE FAQ — info-gain module: PAA high-frequency questions */}
+      <section className="border-t border-[#D6DAE0] bg-[#E9ECEF] py-16">
+        <div className="w-full max-w-[1400px] mx-auto px-6">
+          <div className="section-label mb-4">OSHA &amp; COMPLIANCE</div>
+          <h2 className="text-2xl font-black tracking-[-0.03em] mb-8">
+            Warehouse Racking &amp; Protection Compliance Questions
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {oshaFaq.map((faq) => (
+              <article key={faq.question} className="border border-[#D6DAE0] bg-white p-6">
+                <h3 className="font-mono text-sm font-bold mb-3">{faq.question}</h3>
+                <p className="font-mono text-xs text-[#4A515B] leading-relaxed">{faq.answer}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Products Grid */}
       <section className="py-16">
         <div className="w-full max-w-[1400px] mx-auto px-6">
@@ -283,6 +310,86 @@ export default function ProductsPage() {
               ))}
             </div>
           )}
+        </div>
+      </section>
+
+      {/* SPECIFICATION COMPARISON — info-gain module: table 0 → 1 */}
+      <section className="border-t border-[#D6DAE0] bg-[#E9ECEF] py-16">
+        <div className="w-full max-w-[1400px] mx-auto px-6">
+          <div className="section-label mb-4">SPECIFICATION COMPARISON</div>
+          <h2 className="text-2xl font-black tracking-[-0.03em] mb-8">
+            Rack Protectors, Warehouse Barriers &amp; Safety Bollards — Side by Side
+          </h2>
+          <div className="overflow-x-auto border border-[#D6DAE0] bg-white">
+            <table className="w-full border-collapse text-left">
+              <thead>
+                <tr className="border-b border-[#D6DAE0]">
+                  <th scope="col" className="px-4 py-3 font-mono text-[12px] tracking-[0.15em] text-[#4A515B] bg-[#F4F5F7]">
+                    Specification
+                  </th>
+                  {specLines.map((line) => (
+                    <th scope="col" key={line.slug} className="px-4 py-3 font-mono text-[12px] tracking-[0.15em] text-[#1C1F24] bg-[#F4F5F7]">
+                      {line.name}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {specRows.map((row) => (
+                  <tr key={row.label} className="border-b border-[#D6DAE0] align-top">
+                    <th scope="row" className="px-4 py-3 font-mono text-[13px] tracking-[0.12em] text-[#4A515B] font-bold">
+                      {row.label}
+                    </th>
+                    {row.values.map((v, i) => (
+                      <td key={i} className="px-4 py-3 font-mono text-[13px] text-[#1C1F24]">
+                        {v}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="font-mono text-xs text-[#4A515B] mt-4">
+            Representative values for each product line, drawn from the on-page specification data. Confirm exact
+            specification for your configuration with the engineering team before ordering.
+          </p>
+        </div>
+      </section>
+
+      {/* MARKET PRICE REFERENCE — info-gain module: price context (market benchmark, not AEGIS quote) */}
+      <section className="border-t border-[#D6DAE0] bg-white py-16">
+        <div className="w-full max-w-[1400px] mx-auto px-6">
+          <div className="section-label mb-4">MARKET PRICE REFERENCE</div>
+          <h2 className="text-2xl font-black tracking-[-0.03em] mb-4">
+            What Do Rack Protectors Cost in the U.S. Market?
+          </h2>
+          <p className="font-mono text-sm text-[#4A515B] max-w-[72ch] mb-8">
+            Observed U.S. distributor list prices for pallet rack protection. AEGIS products are quote-based and
+            priced directly from the manufacturer — use this as a market benchmark, not an AEGIS quote.
+          </p>
+          <dl className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {marketPriceBands.map((band) => (
+              <div key={band.area} className="border border-[#D6DAE0] p-5">
+                <dt className="font-mono text-[12px] tracking-[0.15em] text-[#4A515B] mb-2">{band.area}</dt>
+                <dd className="text-3xl font-black tracking-[-0.03em] text-[#1C1F24] mb-2">
+                  ${band.low}&ndash;${band.high}
+                </dd>
+                <div className="font-mono text-xs text-[#4A515B]">{band.unit}</div>
+                <div className="font-mono text-xs text-[#4A515B] mt-3 border-t border-[#D6DAE0] pt-3">
+                  {band.source}
+                </div>
+              </div>
+            ))}
+          </dl>
+          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 max-w-[720px] mt-10">
+            {pricingModel.map((p) => (
+              <div key={p.label} className="flex items-baseline justify-between gap-4 border-b border-[#D6DAE0] py-2">
+                <dt className="font-mono text-[13px] tracking-[0.12em] text-[#4A515B]">{p.label}</dt>
+                <dd className="font-mono text-[13px] text-[#1C1F24] text-right">{p.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
