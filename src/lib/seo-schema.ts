@@ -38,7 +38,6 @@ export interface ProductSchemaItem {
   };
 }
 
-// Organization Schema
 export function buildOrganizationSchema(org: OrganizationSchema) {
   return {
     "@context": "https://schema.org",
@@ -52,7 +51,7 @@ export function buildOrganizationSchema(org: OrganizationSchema) {
       telephone: org.telephone,
       contactType: "sales",
       email: org.email,
-      availableLanguage: ["English", "Chinese"],
+      availableLanguage: ["English", "German", "French", "Dutch"],
     },
     address: {
       "@type": "PostalAddress",
@@ -62,7 +61,6 @@ export function buildOrganizationSchema(org: OrganizationSchema) {
   };
 }
 
-// WebSite Schema with SearchAction
 export function buildWebSiteSchema(url: string, name: string, searchUrlTemplate: string) {
   return {
     "@context": "https://schema.org",
@@ -80,7 +78,6 @@ export function buildWebSiteSchema(url: string, name: string, searchUrlTemplate:
   };
 }
 
-// FAQPage Schema
 export function buildFAQSchema(faqs: FAQItem[]) {
   return {
     "@context": "https://schema.org",
@@ -96,7 +93,6 @@ export function buildFAQSchema(faqs: FAQItem[]) {
   };
 }
 
-// Product Schema
 export function buildProductSchema(product: ProductSchemaItem) {
   return {
     "@context": "https://schema.org",
@@ -119,7 +115,6 @@ export function buildProductSchema(product: ProductSchemaItem) {
   };
 }
 
-// BreadcrumbList Schema
 export function buildBreadcrumbSchema(items: { name: string; url: string }[]) {
   return {
     "@context": "https://schema.org",
@@ -133,7 +128,6 @@ export function buildBreadcrumbSchema(items: { name: string; url: string }[]) {
   };
 }
 
-// Helper: render JSON-LD script tag as string for dangerouslySetInnerHTML
 export function renderJSONLD(schema: Record<string, unknown>) {
   return JSON.stringify(schema, null, 2);
 }

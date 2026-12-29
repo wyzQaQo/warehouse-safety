@@ -1,16 +1,13 @@
-import Script from 'next/script';
+import Script from "next/script";
 
 /**
- * GA4（100guards.com · G-6VTDQH748K）。
- *
- * 内部流量标记：Cloudflare 边缘规则按来源 IP 下发 ga_internal=china_headquarters
- * cookie（内部 IP 30 天有效，其他访问清空）。这里读 cookie 并作为 config 的
- * traffic_type 参数传给 GA4——等价于 GA 后台「定义内部流量」，但不必在 GA 界面
- * 逐个媒体资源配置（Admin API 没有提供该资源）。
+ * GA4 tracking component for 100guards.com (G-6VTDQH748K).
+ * Reads the edge-issued `ga_internal` cookie (if present) and forwards it as
+ * GA4 `traffic_type` so internal office traffic can be filtered cleanly.
  */
-const MID = 'G-6VTDQH748K';
+const MEASUREMENT_ID = "G-6VTDQH748K";
 
-const INIT = `
+const INIT_SCRIPT = `
 (function () {
   var m = document.cookie.match(/(?:^|; )ga_internal=([^;]*)/);
   var tt = m ? decodeURIComponent(m[1]) : '';
@@ -19,14 +16,21 @@ const INIT = `
   gtag('js', new Date());
   var cfg = { send_page_view: true };
   if (tt) { cfg.traffic_type = tt; }
-  gtag('config', 'G-6VTDQH748K', cfg);
+  gtag('config', '${MEASUREMENT_ID}', cfg);
 })();`;
 
 export default function GoogleAnalytics() {
   return (
     <>
-      <Script src="https://www.googletagmanager.com/gtag/js?id=G-6VTDQH748K" strategy="afterInteractive" />
-      <Script id="ga4-init" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: INIT }} />
+      <Script
+        src={`https://www.googletagmanager.com/gtag/js?id=${MEASUREMENT_ID}`}
+        strategy="afterInteractive"
+      />
+      <Script
+        id="ga4-init"
+        strategy="afterInteractive"
+        dangerouslySetInnerHTML={{ __html: INIT_SCRIPT }}
+      />
     </>
   );
 }
