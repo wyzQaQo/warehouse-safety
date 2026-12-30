@@ -7,9 +7,6 @@ import {
   NON_DEFAULT_LOCALES,
   isNonDefaultLocale,
 } from "@/lib/i18n";
-
-export const dynamicParams = false;
-
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   verification: { google: "Y5pzuuZFr2zbza9G3Ww5ffS5g9cKKw4fx0P2U4QEN9s" },

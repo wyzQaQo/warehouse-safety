@@ -7,9 +7,6 @@ import {
   buildProductMetadata,
   isNonDefaultLocale,
 } from "@/lib/i18n";
-
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return NON_DEFAULT_LOCALES.flatMap((locale) =>
     products.map((product) => ({ locale, slug: product.id }))
