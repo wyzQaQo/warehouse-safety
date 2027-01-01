@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { localizedPath, type Locale } from "@/lib/i18n";
 import { TRANSLATIONS } from "@/data/translations";
+import InlineLinkText from "@/components/ui/InlineLinkText";
+import { getLinkSpecs } from "@/data/internalLinks";
 
 interface ResourcesViewProps {
   locale: Locale;
@@ -8,6 +10,7 @@ interface ResourcesViewProps {
 
 export default function ResourcesView({ locale }: ResourcesViewProps) {
   const t = TRANSLATIONS[locale].resources;
+  const il = getLinkSpecs(locale).resources;
 
   return (
     <main className="overflow-x-hidden w-full max-w-full">
@@ -20,21 +23,21 @@ export default function ResourcesView({ locale }: ResourcesViewProps) {
             <span className="text-[#B45309]">{t.h1Part2}</span>
           </h1>
           <p className="font-mono text-sm text-[#4A515B] max-w-[70ch] leading-relaxed">
-            {t.subtitle}
+            <InlineLinkText text={t.subtitle} links={il.subtitle} />
           </p>
         </div>
       </section>
 
       <section className="py-16">
         <div className="max-w-[1100px] mx-auto px-6 space-y-8">
-          {t.guides.map((guide) => (
+          {t.guides.map((guide, gi) => (
             <article key={guide.title} className="card-industrial">
               <div className="font-mono text-[10px] font-bold tracking-[0.18em] text-[#B45309] mb-2">
                 [ {guide.tag} ]
               </div>
               <h2 className="font-black text-xl sm:text-2xl mb-3">{guide.title}</h2>
               <p className="font-mono text-xs sm:text-sm text-[#4A515B] leading-relaxed mb-5">
-                {guide.summary}
+                <InlineLinkText text={guide.summary} links={il.guides[gi]?.summary ?? []} />
               </p>
               <ul className="space-y-2.5 mb-5">
                 {guide.bullets.map((b, i) => (
@@ -47,7 +50,7 @@ export default function ResourcesView({ locale }: ResourcesViewProps) {
                 ))}
               </ul>
               <p className="font-mono text-[11px] text-[#5C6470] border-t border-[#D6DAE0] pt-3">
-                {guide.note}
+                <InlineLinkText text={guide.note} links={il.guides[gi]?.note ?? []} />
               </p>
             </article>
           ))}

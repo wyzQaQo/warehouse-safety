@@ -17,6 +17,8 @@ import {
   type Locale,
 } from "@/lib/i18n";
 import { TRANSLATIONS } from "@/data/translations";
+import InlineLinkText from "@/components/ui/InlineLinkText";
+import { getLinkSpecs } from "@/data/internalLinks";
 
 interface ProductDetailViewProps {
   locale: Locale;
@@ -26,6 +28,7 @@ interface ProductDetailViewProps {
 export default function ProductDetailView({ locale, product }: ProductDetailViewProps) {
   const t = TRANSLATIONS[locale].productDetail;
   const item = getLocalizedProduct(product, locale);
+  const il = getLinkSpecs(locale).productPages[product.id];
 
   const related = products
     .filter((p) => p.id !== product.id)
@@ -128,9 +131,11 @@ export default function ProductDetailView({ locale, product }: ProductDetailView
                 <h1 className="text-[clamp(1.75rem,3.6vw,3rem)] font-black leading-[1.02] tracking-[-0.03em] mb-3">
                   {item.name}
                 </h1>
-                <p className="font-mono text-sm text-[#B45309] mb-5">{item.tagline}</p>
+                <p className="font-mono text-sm text-[#B45309] mb-5">
+                  <InlineLinkText text={item.tagline} links={il?.tagline ?? []} />
+                </p>
                 <p className="font-mono text-xs sm:text-sm text-[#4A515B] leading-relaxed mb-6">
-                  {item.description}
+                  <InlineLinkText text={item.description} links={il?.description ?? []} />
                 </p>
 
                 {/* Highlight Features */}
@@ -221,7 +226,7 @@ export default function ProductDetailView({ locale, product }: ProductDetailView
                   [ {t.mountingTitle} ]
                 </h2>
                 <p className="font-mono text-xs text-[#4A515B] leading-relaxed">
-                  {item.mountingNotes}
+                  <InlineLinkText text={item.mountingNotes} links={il?.mountingNotes ?? []} />
                 </p>
               </div>
             </div>

@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { InlineLinkText } from "@/components/ui/InlineLinkText";
+import { getLinkSpecs } from "@/data/internalLinks";
 import {
   products,
   getLocalizedCategories,
@@ -28,6 +30,7 @@ const VALID_SLUGS: readonly CategorySlug[] = [
 export default function ProductsView({ locale }: ProductsViewProps) {
   const [selectedSlug, setSelectedSlug] = useState<string>("all");
   const t = TRANSLATIONS[locale].productsPage;
+  const il = getLinkSpecs(locale).productsPage;
   const categories = getLocalizedCategories(locale);
   const localizedProducts = products.map((p) => getLocalizedProduct(p, locale));
   const specData = SPEC_COMPARISON_BY_LOCALE[locale];
@@ -97,7 +100,7 @@ export default function ProductsView({ locale }: ProductsViewProps) {
               ))}
             </div>
             <p className="font-mono text-sm text-[#4A515B] max-w-[68ch] leading-relaxed">
-              {t.subtitle}
+              <InlineLinkText text={t.subtitle} links={il.subtitle} />
             </p>
           </div>
         </section>
@@ -231,7 +234,10 @@ export default function ProductsView({ locale }: ProductsViewProps) {
                           </Link>
                         </h3>
                         <p className="font-mono text-xs text-[#4A515B] leading-relaxed mb-5 line-clamp-3">
-                          {product.description}
+                          <InlineLinkText
+                            text={product.description}
+                            links={il.cardDescription[product.id] ?? []}
+                          />
                         </p>
 
                         {/* Key Features */}
