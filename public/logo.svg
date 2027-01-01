@@ -1,3 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="AEGIS Industrial Safety logo">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eab308"/><stop offset="1" stop-color="#854d0e"/></linearGradient></defs>
-<rect x="2" y="2" width="60" height="60" rx="15" fill="url(#g)"/><g transform="translate(0,0)"><g fill="none" stroke="#fff" stroke-width="2.6"><path d="M12 24h40M12 40h40M20 18v28M44 18v28"/><path d="M18 32h4M42 32h4" stroke-width="4"/></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="100guards Warehouse Safety Barrier Logo">
+  <path d="M32 4 L56 13 V33 C56 47 45 56 32 61 C19 56 8 47 8 33 V13 Z" fill="#18181B" stroke="#FACC15" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="16" y="21" width="32" height="6.5" rx="2" fill="#FACC15"/>
+  <rect x="16" y="33" width="32" height="6.5" rx="2" fill="#FACC15"/>
+  <rect x="19" y="17" width="6" height="31" rx="2" fill="#F8FAFC"/>
+  <rect x="39" y="17" width="6" height="31" rx="2" fill="#F8FAFC"/>
+  <rect x="19" y="22" width="6" height="4" fill="#18181B"/>
+  <rect x="39" y="34" width="6" height="4" fill="#18181B"/>
+</svg>
