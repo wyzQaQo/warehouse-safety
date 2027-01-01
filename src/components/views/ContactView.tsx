@@ -10,6 +10,8 @@ import {
 } from "@/data/products";
 import { localizedPath, type Locale } from "@/lib/i18n";
 import { TRANSLATIONS } from "@/data/translations";
+import InlineLinkText from "@/components/ui/InlineLinkText";
+import { getLinkSpecs } from "@/data/internalLinks";
 
 interface ContactViewProps {
   locale: Locale;
@@ -17,6 +19,7 @@ interface ContactViewProps {
 
 export default function ContactView({ locale }: ContactViewProps) {
   const t = TRANSLATIONS[locale].contact;
+  const il = getLinkSpecs(locale).contact;
   const categories = getLocalizedCategories(locale);
   const localizedProducts = products.map((p) => getLocalizedProduct(p, locale));
 
@@ -98,7 +101,7 @@ export default function ContactView({ locale }: ContactViewProps) {
             {t.h1}
           </h1>
           <p className="font-mono text-sm text-[#4A515B] max-w-[66ch] leading-relaxed">
-            {t.subtitle}
+            <InlineLinkText text={t.subtitle} links={il.subtitle} />
           </p>
         </div>
       </section>

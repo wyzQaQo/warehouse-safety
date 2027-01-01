@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { InlineLinkText } from "@/components/ui/InlineLinkText";
+import { getLinkSpecs } from "@/data/internalLinks";
 import { certifications } from "@/data/navigation";
 import { getLocalizedCategories, localizedGeneralFaqs } from "@/data/products";
 import { localizedPath, type Locale } from "@/lib/i18n";
@@ -11,6 +13,7 @@ interface AboutViewProps {
 export default function AboutView({ locale }: AboutViewProps) {
   const dict = TRANSLATIONS[locale];
   const t = dict.about;
+  const il = getLinkSpecs(locale).about;
   const categories = getLocalizedCategories(locale);
   const faqs = localizedGeneralFaqs[locale];
 
@@ -25,7 +28,7 @@ export default function AboutView({ locale }: AboutViewProps) {
             {t.h1}
           </h1>
           <p className="font-mono text-sm text-[#4A515B] max-w-[66ch] leading-relaxed">
-            {t.subtitle}
+            <InlineLinkText text={t.subtitle} links={il.subtitle} />
           </p>
         </div>
       </section>
@@ -59,7 +62,7 @@ export default function AboutView({ locale }: AboutViewProps) {
                 <span className="text-[#B45309]">{t.engineeringTitle2}</span>
               </h2>
               <p className="font-mono text-xs sm:text-sm text-[#4A515B] leading-relaxed mb-6">
-                {t.engineeringDesc}
+                <InlineLinkText text={t.engineeringDesc} links={il.engineeringDesc} />
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {t.capabilities.map((item) => (

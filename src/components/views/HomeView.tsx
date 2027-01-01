@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { companyInfo } from "@/data/navigation";
+import { InlineLinkText } from "@/components/ui/InlineLinkText";
+import { getLinkSpecs } from "@/data/internalLinks";
 import {
   products,
   getLocalizedCategories,
@@ -16,6 +18,7 @@ interface HomeViewProps {
 export default function HomeView({ locale }: HomeViewProps) {
   const dict = TRANSLATIONS[locale];
   const h = dict.home;
+  const il = getLinkSpecs(locale).home;
   const categories = getLocalizedCategories(locale);
   const segments = getLocalizedSegments(locale);
   const localizedProducts = products.map((p) => getLocalizedProduct(p, locale));
@@ -61,7 +64,7 @@ export default function HomeView({ locale }: HomeViewProps) {
               </div>
 
               <p className="font-mono text-sm text-[#4A515B] leading-relaxed max-w-[540px] mb-8">
-                {h.heroDesc}
+                <InlineLinkText text={h.heroDesc} links={il.heroDesc} />
               </p>
 
               <div className="flex flex-wrap gap-4">
@@ -140,7 +143,7 @@ export default function HomeView({ locale }: HomeViewProps) {
                 {h.blueOceanTitle}
               </h2>
               <p className="font-mono text-xs sm:text-sm text-[#C2C9D1] leading-relaxed mb-6 max-w-[64ch]">
-                {h.blueOceanDesc}
+                <InlineLinkText text={h.blueOceanDesc} links={il.blueOceanDesc} />
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link
@@ -202,7 +205,7 @@ export default function HomeView({ locale }: HomeViewProps) {
             <span className="text-[#B45309]">{h.linesTitle2}</span>
           </h2>
           <p className="font-mono text-sm text-[#4A515B] max-w-[660px] mb-14">
-            {h.linesDesc}
+            <InlineLinkText text={h.linesDesc} links={il.linesDesc} />
           </p>
 
           {categories.map((cat) => {
