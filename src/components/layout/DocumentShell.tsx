@@ -35,10 +35,8 @@ export default function DocumentShell({ locale, children }: DocumentShellProps) 
     telephone: companyInfo.phone,
     email: companyInfo.email,
     address: {
-      streetAddress: "Hangzhou Bay Industrial Zone",
       addressLocality: "Hangzhou",
       addressRegion: "Zhejiang",
-      postalCode: "310000",
       addressCountry: "CN",
     },
   });

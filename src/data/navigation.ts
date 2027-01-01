@@ -20,7 +20,7 @@ export const companyInfo = {
   emailHref: "mailto:sales@100guards.com",
   whatsapp: "+1 (786) 408-2951",
   whatsappHref: "https://wa.me/17864082951",
-  address: "Hangzhou Bay Industrial Zone, Zhejiang, China — Export Engineering Desk (US / EU / Global DDP)",
+  address: "Hangzhou, Zhejiang, China — Export Engineering Desk (US / EU / Global DDP)",
   certifications: ["PAS 13:2017 Reference", "OSHA 1910.176 Reference", "ANSI MH16.1 Reference", "ISO 9001 QMS"],
 };
 
