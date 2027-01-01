@@ -47,7 +47,7 @@ export interface InternalLinkSpecs {
   };
   about: { subtitle: ParagraphLinks; engineeringDesc: ParagraphLinks };
   resources: { subtitle: ParagraphLinks; guides: ResourcesGuideLinks[] };
-  contact: { subtitle: ParagraphLinks };
+  contact: { subtitle: ParagraphLinks; originLine: ParagraphLinks };
   productPages: Record<string, ProductPageLinks>;
 }
 
@@ -205,6 +205,11 @@ const CONTACT_SUBTITLE: Raw[] = [
   [P("amr-corridor-flexible-barrier"), "aisle lengths", "Laufmeter", "longueurs d'allées", "rijpadlengtes"],
   [P("steel-rack-column-guards"), "rack upright dimensions", "Regalstützen-Anzahl", "profils de rayonnage", "stellingstaanders"],
   [P("amr-pedestrian-segregation-rail"), "AMR corridor layout", "AMR-Layout", "plans AMR", "AMR-plattegrond"],
+];
+
+const CONTACT_ORIGIN: Raw[] = [
+  [P("steel-rack-column-guards"), "Q345 structural steel rack guards", "Q345-Stahl-Regalanfahrschutz", "sabots acier Q345", "Q345 stalen stellingbeschermers"],
+  [P("hdpe-flexible-bollards"), "PE100 safety bollards", "PE100-Poller", "potelets PE100", "PE100 aanrijdpalen"],
 ];
 
 /* -------------------------------------------------------- PRODUCT PAGES */
@@ -383,7 +388,7 @@ export function getLinkSpecs(locale: Locale): InternalLinkSpecs {
         note: map(g.note, locale),
       })),
     },
-    contact: { subtitle: map(CONTACT_SUBTITLE, locale) },
+    contact: { subtitle: map(CONTACT_SUBTITLE, locale), originLine: map(CONTACT_ORIGIN, locale) },
     productPages: Object.fromEntries(
       Object.entries(PRODUCT_PAGES).map(([slug, p]) => [
         slug,
