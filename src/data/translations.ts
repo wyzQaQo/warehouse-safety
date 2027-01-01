@@ -169,6 +169,7 @@ export interface SiteDictionary {
     successActionWa: string;
     directContactTitle: string;
     deskTitle: string;
+    originLine: string;
     hoursTitle: string;
     hoursLines: string[];
     waCardTitle: string;
@@ -453,6 +454,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       successActionWa: "MESSAGE WHATSAPP +1 (786) 408-2951",
       directContactTitle: "DIRECT EXPORT DESK",
       deskTitle: "SUPPLY & SHIPPING ORIGIN",
+      originLine: "Our Q345 structural steel rack guards are pressed, welded, and hot-dip galvanized here, and PE100 safety bollards are molded in the same Ningbo plant before container loading.",
       hoursTitle: "RESPONSE SCHEDULE",
       hoursLines: [
         "MON–FRI: 08:00 – 18:00 (GMT+8)",
@@ -835,6 +837,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       successActionWa: "WHATSAPP +1 (786) 408-2951 ÖFFNEN",
       directContactTitle: "DIREKTER EXPORT-KONTAKT",
       deskTitle: "FERTIGUNG & EXPORTVERSAND",
+      originLine: "Unser Q345-Stahl-Regalanfahrschutz wird hier gepresst, geschweißt und feuerverzinkt; flexible PE100-Poller werden im selben Werk in Ningbo gefertigt und vor der Containerverladung geprüft.",
       hoursTitle: "ERREICHBARKEIT",
       hoursLines: [
         "MO–FR: 08:00 – 18:00 (GMT+8)",
@@ -1217,6 +1220,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       successActionWa: "WHATSAPP +1 (786) 408-2951",
       directContactTitle: "CONTACT EXPORT DIRECT",
       deskTitle: "ORIGINE FABRICATION & EXPÉDITION",
+      originLine: "Nos sabots acier Q345 sont emboutis, soudés et galvanisés à chaud ici, et les potelets PE100 flexibles sont moulés dans la même usine de Ningbo avant le chargement en conteneur.",
       hoursTitle: "HORAIRES DE RÉPONSE",
       hoursLines: [
         "LUN–VEN : 08 h 00 – 18 h 00 (GMT+8)",
@@ -1599,6 +1603,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       successActionWa: "WHATSAPP +1 (786) 408-2951",
       directContactTitle: "DIRECT EXPORT CONTACT",
       deskTitle: "PRODUCTIE & VERSCHEPING",
+      originLine: "Onze Q345 stalen stellingbeschermers worden hier geperst, gelast en thermisch verzinkt; flexibele PE100 aanrijdpalen worden in dezelfde fabriek in Ningbo gespoten vóór containerverlading.",
       hoursTitle: "BEREIKBAARHEID",
       hoursLines: [
         "MA–VR: 08:00 – 18:00 (GMT+8)",

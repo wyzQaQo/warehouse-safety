@@ -316,7 +316,8 @@ export default function ContactView({ locale }: ContactViewProps) {
               <div className="card-industrial">
                 <h2 className="font-black text-sm mb-3 tracking-[-0.02em]">{t.deskTitle}</h2>
                 <p className="font-mono text-xs text-[#4A515B] leading-relaxed">
-                  {companyInfo.address}
+                  {companyInfo.address}{" "}
+                  <InlineLinkText text={t.originLine} links={il.originLine} />
                 </p>
               </div>
 
