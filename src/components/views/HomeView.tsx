@@ -143,7 +143,11 @@ export default function HomeView({ locale }: HomeViewProps) {
                 {h.blueOceanTitle}
               </h2>
               <p className="font-mono text-xs sm:text-sm text-[#C2C9D1] leading-relaxed mb-6 max-w-[64ch]">
-                <InlineLinkText text={h.blueOceanDesc} links={il.blueOceanDesc} />
+                <InlineLinkText
+                  text={h.blueOceanDesc}
+                  links={il.blueOceanDesc}
+                  linkClassName="text-[#F5A800] underline decoration-[#F5A800]/60 underline-offset-2 hover:text-white"
+                />
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link
